@@ -39,55 +39,208 @@
         }
 
         .history-item {
+            background: #fcfaf8;
+            border: 1px solid #f1f5f9;
+            border-radius: 1rem;
+            padding: 0.9rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .history-texts {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 0.5rem;
-            margin-bottom: 0.75rem;
-        }
-
-        .history-choice {
-            padding: 0.8rem;
-            border-radius: 0.75rem;
-            font-size: 0.8rem;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.2s;
-            border: 2px solid transparent;
-            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 0.7rem;
             align-items: center;
-            justify-content: center;
-            line-height: 1.4;
         }
 
-        .choice-selected {
+        .history-opt {
+            padding: 0.6rem 0.75rem;
+            border-radius: 0.75rem;
+            font-size: 0.78rem;
+            line-height: 1.45;
+            border: 1.5px solid #e2e8f0;
+            background: #ffffff;
+            color: #475569;
+            transition: all 0.2s;
+        }
+
+        .history-opt-active {
             background: #fff7ed;
             color: #9a3412;
             border-color: #fb923c;
             font-weight: bold;
         }
 
-        .choice-unselected {
-            background: #f1f5f9;
-            color: #94a3b8;
-            border-color: #f1f5f9;
+        .history-scale-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.4rem;
         }
 
-        .choice-btn {
-            display: block;
-            width: 100%;
-            padding: 1.8rem 1.2rem;
+        .history-scale-btn {
+            padding: 0.45rem 0.25rem;
+            border-radius: 0.6rem;
+            font-size: 0.7rem;
+            font-weight: bold;
             text-align: center;
-            background: white;
-            border: 2px solid #f1f5f9;
-            border-radius: 1.25rem;
-            margin-bottom: 1rem;
-            transition: all 0.2s;
-            line-height: 1.5;
+            cursor: pointer;
+            transition: all 0.18s;
+            border: 1.5px solid #e2e8f0;
+            background: #ffffff;
+            color: #64748b;
         }
 
-        .choice-btn:hover {
-            border-color: #fb923c;
+        .history-scale-btn:hover {
+            border-color: #fdba74;
+            color: #9a3412;
             background: #fffaf0;
+        }
+
+        .history-scale-btn.active {
+            background: #9a3412;
+            color: #ffffff;
+            border-color: #9a3412;
+            box-shadow: 0 2px 6px rgba(154, 52, 18, 0.25);
+        }
+
+        .choice-card {
+            background: #ffffff;
+            border: 2px solid #f1f5f9;
+            border-radius: 1.35rem;
+            padding: 1.35rem 1.25rem;
+            text-align: center;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+            transition: border-color 0.2s;
+        }
+
+        .scale-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border-radius: 1rem;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: all 0.18s ease;
+            cursor: pointer;
+            border: 2px solid #f1f5f9;
+            background: #ffffff;
+            color: #475569;
+        }
+
+        .scale-btn:hover {
+            border-color: #fb923c;
+            background: #fff7ed;
+            color: #9a3412;
+            transform: translateY(-1px);
+        }
+
+        .scale-btn:active {
+            transform: scale(0.98);
+        }
+
+        .scale-btn-strong {
+            border-color: #fed7aa;
+            background: #fffaf5;
+            color: #9a3412;
+        }
+
+        .scale-btn-strong:hover {
+            border-color: #ea580c;
+            background: #ffedd5;
+            color: #7c2d12;
+        }
+
+        .tail-slot {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
+        }
+
+        .tail-slot.lit {
+            transform: scale(1.14) translateY(-2px);
+        }
+
+        .tail-slot.unlit {
+            opacity: 0.45;
+        }
+
+        .cutin-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(8px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.28s ease;
+            cursor: pointer;
+        }
+
+        .cutin-overlay.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .cutin-card {
+            text-align: center;
+            padding: 2.5rem 2rem;
+            max-width: 90vw;
+            animation: cutinPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes cutinPop {
+            0% { transform: scale(0.84) translateY(14px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        @keyframes tailBloom {
+            0% { transform: scale(0.55) rotate(-8deg); opacity: 0; }
+            60% { transform: scale(1.12) rotate(3deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .tail-bloom-anim {
+            animation: tailBloom 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .radar-tab-btn {
+            padding: 0.6rem 1.25rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            border: 1.5px solid #e2e8f0;
+            background: #ffffff;
+            color: #64748b;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .radar-tab-btn.active {
+            background: #9a3412;
+            color: #ffffff;
+            border-color: #9a3412;
+            box-shadow: 0 4px 12px rgba(154, 52, 18, 0.22);
+        }
+
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.7rem 1.35rem;
+            border-radius: 9999px;
+            font-size: 0.82rem;
+            font-weight: bold;
+            transition: all 0.2s;
+            cursor: pointer;
         }
 
         .sticky-nav {
@@ -196,6 +349,8 @@
             .catalog-row { flex-direction: column; padding: 1.5rem; }
             .catalog-attr-info { flex: none; position: static; width: 100%; margin-bottom: 1.5rem; border-bottom: 1px solid #f1f5f9; padding-bottom: 1rem; }
             .catalog-desire-grid { grid-template-columns: repeat(2, 1fr); }
+            .history-texts { grid-template-columns: 1fr; gap: 0.45rem; }
+            .history-scale-btn { font-size: 0.65rem; padding: 0.45rem 0.15rem; }
         }
     </style>
 </head>
@@ -250,25 +405,57 @@
 
             <!-- Quiz Screen -->
             <section id="quiz-screen" class="hidden max-w-xl mx-auto">
-                <div class="mb-10 text-center">
-                    <div class="h-1 bg-slate-100 rounded-full mb-6 overflow-hidden">
-                        <div id="progress" class="h-full bg-orange-600 transition-all duration-300 w-0"></div>
+                <div class="mb-8 text-center">
+                    <!-- 九尾プログレス・インジケーター -->
+                    <div id="nine-tails-progress" class="flex items-end justify-center gap-1.5 sm:gap-2.5 mb-3 px-2" aria-label="九尾の覚醒進捗"></div>
+                    <div class="h-1.5 bg-slate-100 rounded-full mb-4 overflow-hidden">
+                        <div id="progress" class="h-full bg-gradient-to-r from-orange-500 to-amber-500 transition-all duration-300 w-0"></div>
                     </div>
-                    <div id="q-counter" class="text-[10px] text-slate-400 tracking-widest uppercase">Question</div>
+                    <div class="flex items-center justify-center gap-3 text-[11px] text-slate-400 tracking-widest uppercase">
+                        <span id="q-counter">Question 1 / 81</span>
+                        <span class="text-slate-200">|</span>
+                        <span id="phase-indicator" class="font-bold text-orange-700/80">第1の尾 覚醒中</span>
+                    </div>
                 </div>
                 
                 <div id="question-box">
-                    <p id="question-text" class="text-center text-slate-800 text-xl font-bold mb-8">どちらの感覚に近いですか？</p>
-                    <button onclick="answer(true)" class="choice-btn">
-                        <p id="choice-a" class="text-base font-serif"></p>
-                    </button>
-                    <button onclick="answer(false)" class="choice-btn">
-                        <p id="choice-b" class="text-base font-serif"></p>
-                    </button>
+                    <p id="question-text" class="text-center text-slate-800 text-lg sm:text-xl font-bold mb-5">どちらの感覚に近いですか？</p>
+
+                    <!-- 上段選択肢 -->
+                    <div class="choice-card mb-4 border-orange-100/80">
+                        <span class="inline-block text-[10px] tracking-[0.2em] font-bold text-orange-500 uppercase mb-1.5">上（A）</span>
+                        <p id="choice-top" class="text-base sm:text-lg font-serif text-slate-800 leading-relaxed"></p>
+                    </div>
+
+                    <!-- 4段階評価ボタン -->
+                    <div class="space-y-2.5 my-4 px-1">
+                        <button type="button" onclick="answer(3)" class="scale-btn scale-btn-strong">
+                            <span class="text-xs tracking-tighter text-orange-600">▲▲</span>
+                            <span>強く上</span>
+                        </button>
+                        <button type="button" onclick="answer(2)" class="scale-btn">
+                            <span class="text-xs text-orange-400">▲</span>
+                            <span>やや上</span>
+                        </button>
+                        <button type="button" onclick="answer(1)" class="scale-btn">
+                            <span class="text-xs text-orange-400">▼</span>
+                            <span>やや下</span>
+                        </button>
+                        <button type="button" onclick="answer(0)" class="scale-btn scale-btn-strong">
+                            <span class="text-xs tracking-tighter text-orange-600">▼▼</span>
+                            <span>強く下</span>
+                        </button>
+                    </div>
+
+                    <!-- 下段選択肢 -->
+                    <div class="choice-card mt-4 border-orange-100/80">
+                        <span class="inline-block text-[10px] tracking-[0.2em] font-bold text-orange-500 uppercase mb-1.5">下（B）</span>
+                        <p id="choice-bottom" class="text-base sm:text-lg font-serif text-slate-800 leading-relaxed"></p>
+                    </div>
                 </div>
 
                 <div class="text-center mt-6">
-                    <button id="undo-btn" onclick="undo()" class="text-slate-300 text-xs hover:text-orange-900 transition-colors opacity-0">
+                    <button id="undo-btn" type="button" onclick="undo()" class="text-slate-400 text-xs hover:text-orange-900 transition-colors opacity-0 py-2 px-4">
                         ← ひとつ前の質問に戻る
                     </button>
                 </div>
@@ -276,8 +463,9 @@
 
             <!-- Result Screen -->
             <section id="result-screen" class="hidden pb-20 max-w-4xl mx-auto">
-                <div class="result-card p-10 md:p-20 mb-10">
+                <div class="result-card p-6 sm:p-10 md:p-16 mb-10">
                     <div class="text-center mb-12">
+                        <div id="result-mode-badge" class="hidden mb-4"></div>
                         <div id="result-visual" class="flex justify-center mb-8"></div>
                         <div id="result-title-container" class="flex flex-col items-center gap-6 mb-8">
                             <!-- JS injected detailed titles here -->
@@ -294,10 +482,46 @@
                                 <p id="text-desire" class="text-sm leading-relaxed text-slate-700 font-serif"></p>
                             </div>
                         </div>
+
+                        <!-- URLシェア機能 -->
+                        <div id="share-actions" class="mt-8 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-center gap-3">
+                            <button id="copy-url-btn" type="button" onclick="copyShareUrl()" class="share-btn bg-orange-50 text-orange-900 border border-orange-200 hover:bg-orange-100">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+                                <span id="copy-url-label">結果URLをコピー</span>
+                            </button>
+                            <button type="button" onclick="shareOnX()" class="share-btn bg-slate-900 text-white hover:bg-black shadow-sm">
+                                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                                <span>Xでシェア</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 9角形SVGレーダーチャート (quiz モードのみ表示) -->
+                    <div id="radar-section" class="mt-14 pt-12 border-t border-slate-100">
+                        <div class="text-center mb-6">
+                            <h3 class="text-2xl font-serif text-slate-800 mb-2">心の軌跡：九角形レーダー</h3>
+                            <p class="text-xs text-slate-500">各27点満点で算出された、9つの属性と9つの色彩のバランスです。</p>
+                        </div>
+                        <div class="flex justify-center gap-2 mb-6">
+                            <button id="radar-tab-attr" type="button" onclick="switchRadarTab('attr')" class="radar-tab-btn active">表の顔（属性）</button>
+                            <button id="radar-tab-desire" type="button" onclick="switchRadarTab('desire')" class="radar-tab-btn">内なる欲求（色彩）</button>
+                        </div>
+                        <div id="radar-chart-container" class="flex justify-center my-4"></div>
+                        <div id="radar-scores-grid" class="mt-6 grid grid-cols-3 sm:grid-cols-9 gap-2"></div>
+                    </div>
+
+                    <!-- 核となる1問セクション (quiz モードのみ表示) -->
+                    <div id="core-question-section" class="mt-14 pt-12 border-t border-slate-100">
+                        <div class="text-center mb-8">
+                            <span class="inline-block text-[10px] tracking-[0.25em] font-bold text-orange-600 uppercase bg-orange-50 px-3 py-1 rounded-full border border-orange-100 mb-2">The Core Question</span>
+                            <h3 class="text-2xl font-serif text-slate-800 mb-2">核となる1問</h3>
+                            <p class="text-xs text-slate-500">あなたの「表の顔」と「内なる欲求」が直接交差した運命の設問です。</p>
+                        </div>
+                        <div id="core-question-body" class="bg-gradient-to-br from-orange-50/60 to-amber-50/30 border border-orange-200/70 rounded-[2rem] p-6 sm:p-8"></div>
                     </div>
 
                     <!-- 12 Categories Deep Analysis -->
-                    <div class="mt-16 pt-12">
+                    <div class="mt-16 pt-12 border-t border-slate-100">
                         <h3 class="text-2xl font-serif text-center mb-2">深層解析：十二の特質</h3>
                         <p class="text-center text-xs text-slate-500 mb-10">あなたの深層心理を、恋愛・結婚・仕事を含む12の項目から解説します。</p>
                         
@@ -350,28 +574,47 @@
                         </div>
                     </div>
 
-                    <div class="mt-24 pt-10 border-t border-slate-100">
+                    <!-- 回答の確認・修正・再診断 (quiz モードのみ表示) -->
+                    <div id="history-section" class="mt-20 pt-10 border-t border-slate-100">
                         <div class="text-center mb-10">
                             <h3 class="text-2xl font-serif mb-2">心の構成比</h3>
-                            <p class="text-xs text-slate-500">すべての回答結果から算出された、あなたの特性の割合です。</p>
+                            <p class="text-xs text-slate-500">すべての回答結果から算出された、あなたの属性（表の顔）のスコア割合です。</p>
                         </div>
                         
                         <div id="analysis-summary" class="mb-12 grid grid-cols-3 sm:grid-cols-9 gap-2"></div>
                         
                         <div class="text-center mb-6">
                             <p class="text-sm font-bold text-slate-700">回答の確認・修正</p>
-                            <p class="text-xs text-slate-500 mt-1">選択肢をタップして変更し、下部の「再診断」ボタンを押してください。</p>
+                            <p class="text-xs text-slate-500 mt-1">4段階の選択を変更し、下部の「修正を反映して再診断」ボタンを押してください。</p>
                         </div>
                         <div id="history-container"></div>
 
-                        <div class="mt-16 text-center">
-                            <button onclick="recalculateAndScroll()" class="px-10 py-5 bg-orange-900 text-white rounded-full font-bold shadow-xl hover:bg-black transition-all">
+                        <div id="recalc-btn-wrap" class="mt-14 text-center">
+                            <button type="button" onclick="recalculateAndScroll()" class="px-10 py-5 bg-orange-900 text-white rounded-full font-bold shadow-xl hover:bg-black transition-all">
                                 修正を反映して再診断
                             </button>
                         </div>
                     </div>
+
+                    <!-- カタログ・シェア閲覧時の診断導線 -->
+                    <div id="non-quiz-cta" class="hidden mt-14 pt-10 border-t border-slate-100 text-center">
+                        <p class="text-sm font-serif text-slate-600 mb-5">あなた自身の「本当の姿」も、全81問の直交マトリクスで映し出してみませんか？</p>
+                        <button type="button" onclick="startQuiz()" class="px-12 py-4 bg-orange-900 text-white rounded-full font-serif text-lg shadow-xl hover:scale-105 transition-all active:scale-95">
+                            自分で診断を始める
+                        </button>
+                    </div>
                 </div>
             </section>
+
+            <!-- フェーズ・カットインオーバーレイ -->
+            <div id="phase-cutin" class="cutin-overlay" onclick="skipCutin()" role="dialog" aria-modal="true" aria-hidden="true">
+                <div class="cutin-card">
+                    <div id="cutin-visual" class="flex justify-center mb-4"></div>
+                    <p id="cutin-color-name" class="text-xs tracking-[0.35em] font-bold uppercase mb-2 text-white/75"></p>
+                    <p id="cutin-message" class="text-xl sm:text-2xl font-serif text-white tracking-wider mb-5"></p>
+                    <p class="text-[11px] text-white/45 tracking-widest">タップでスキップ</p>
+                </div>
+            </div>
 
             <!-- Catalog Screen -->
             <section id="catalog-screen" class="hidden pb-20">
@@ -598,111 +841,593 @@
             "12. 仕事観（社会での役割）"
         ];
 
-        const attributeQuestions = {
-            'A': [ { yes: "考えるより先に体が動いている", no: "じっくり計画を立ててから動く" }, { yes: "じっとしているより失敗してもいいから動く", no: "失敗したくないから慎重に待つ" }, { yes: "新しいことに挑戦するのが大好き", no: "慣れていることを完璧にこなすのが好き" }, { yes: "決めるのは早いほうだと思う", no: "しっかり考えてから時間をかけて決める" }, { yes: "みんなをリードして引っ張りたい", no: "自分のペースでひとりでやりたい" }, { yes: "変わることは成長だと思う", no: "今の自分を磨き続けるのが成長だと思う" }, { yes: "ハラハラする環境のほうが燃える", no: "落ち着いた環境のほうが力を出せる" }, { yes: "ライバルがいるほうが頑張れる", no: "自分のベストを目指すほうが頑張れる" }, { yes: "「まずはやってみよう！」が口癖", no: "「本当に大丈夫？」と確認するのが口癖" } ],
-            'B': [ { yes: "ケンカになるくらいなら自分がゆずる", no: "正しいと思うことはハッキリ言う" }, { yes: "みんなが納得するまで話し合いたい", no: "サッと多数決などで決めるほうがいい" }, { yes: "場の空気を読むのは得意だ", no: "空気に流されず本音を言うのが得意だ" }, { yes: "相談に乗ったり仲裁したりが多い", no: "自分の意見をリードして伝えるほうだ" }, { yes: "場の雰囲気を壊す人は苦手だ", no: "場の雰囲気を壊しても正しいことをすべきだ" }, { yes: "自分の得より、みんなの幸せが大事", no: "自分の力が、みんなの幸せにつながる" }, { yes: "いつもニコニコしているように気をつけている", no: "必要なときは厳しい顔もする" }, { yes: "なかよく協力することが一番大事", no: "プロ意識や実力があることが一番大事" }, { yes: "場の空気が悪いとソワソワする", no: "空気が悪くても自分のことに集中できる" } ],
-            'C': [ { yes: "友達の悩みを自分のことのように感じる", no: "友達の悩みは客観的にアドバイスする" }, { yes: "「ありがとう」と言われるのが一番うれしい", no: "「すごいね」と言われるのが一番うれしい" }, { yes: "誰かのために頑張るのが好き", no: "みんなで役割分担するのが一番いい" }, { yes: "人のお世話をするのが好き", no: "人に頼られないほうが気が楽だ" }, { yes: "理屈より「気持ち」が大事だと思う", no: "「何が正しいか」をハッキリさせたい" }, { yes: "困っている人は放っておけない", no: "自分で解決するのを見守るほうがいい" }, { yes: "あたたかい人間関係の中で頑張れる", no: "みんなのレベルが高い場所で頑張れる" }, { yes: "聞き上手だねとよく言われる", no: "話し上手だねとよく言われる" }, { yes: "情に流されやすいところがある", no: "理屈が通っていないと納得できない" } ],
-            'D': [ { yes: "証拠がない話はあまり信じない", no: "熱意があればなんとなく信じる" }, { yes: "感情的なケンカは無駄だと思う", no: "感情を出し合うことも大事だと思う" }, { yes: "「なんでこうなるの？」を究めたい", no: "「どうすればいい？」をすぐ実行したい" }, { yes: "いつも落ち着いているねと言われる", no: "熱い人だね、人間味があるねと言われる" }, { yes: "問題を整理したり図にしたりするのが得意", no: "問題を直感的にパッとつかむのが得意" }, { yes: "常に「もっといい方法」を探している", no: "自分が「やりたい方法」を選んでいる" }, { yes: "しっかり準備してから勝負に出る", no: "その場のノリや感覚を武器にする" }, { yes: "間違いを指摘されると「勉強になった」と思う", no: "間違いを指摘されると少しショックだ" }, { yes: "知りたい！という気持ちがやる気になる", no: "勝ちたい！成功したい！がやる気になる" } ],
-            'E': [ { yes: "「普通」と言われるのはうれしくない", no: "「普通」であることに安心する" }, { yes: "自分だけのオリジナルな表現をしたい", no: "誰にでもわかることを大切にしたい" }, { yes: "おしゃれや美しさが判断の基準になる", no: "効率がいいか、役に立つかが基準になる" }, { yes: "一人でぼーっと空想する時間が大切", no: "みんなでワイワイ話し合う時間が大切" }, { yes: "言葉にできない感覚を大事にしたい", no: "言葉でハッキリ説明できるようにしたい" }, { yes: "「センスいい」と言われるのが最高にうれしい", no: "「仕事が早い」と言われるのが最高にうれしい" }, { yes: "夢や理想を語るほうが楽しい", no: "現実的な計画を立てるほうが落ち着く" }, { yes: "不思議な人だねと言われたことがある", no: "わかりやすい人だねと言われる" }, { yes: "ルールを壊して新しいことをしたくなる", no: "ルールを大切に守りながら活動したい" } ],
-            'F': [ { yes: "一つのことをトコトン深く究めたい", no: "いろんなことを広く浅くやりたい" }, { yes: "何時間でも同じことに集中できる", no: "飽きっぽくて、新しい刺激がすぐ欲しくなる" }, { yes: "「プロっぽい」「職人」と言われる", no: "「器用」「世渡り上手」と言われる" }, { yes: "細かいところまでしっかりこだわりたい", no: "とりあえずスピード重視で終わらせたい" }, { yes: "自分なりのルーティン（決まり）を崩したくない", no: "毎日違うことが起きるほうがワクワクする" }, { yes: "黙って集中してやりたい", no: "みんなとお喋りしながらやりたい" }, { yes: "「完璧にやりたい」気持ちが強い", no: "「まずはだいたいでいい」と思える" }, { yes: "一人が好きで、孤独を感じにくい", no: "一人になると寂しくなりやすい" }, { yes: "静かに、長く続くやる気を持っている", no: "爆発的で、まわりに伝わるやる気だ" } ],
-            'G': [ { yes: "やるなら常にトップを目指したい", no: "そこそこの位置で満足できる" }, { yes: "褒められるほど、どんどん伸びるタイプ", no: "陰でこっそり努力するのが好きなタイプ" }, { yes: "自分の名前や存在を世に広めたい", no: "平和に静かに過ごせればいい" }, { yes: "すごい影響力がある人に憧れる", no: "ささやかな幸せを大切にしたい" }, { yes: "競い合うことで強くなれると思う", no: "助け合うことで安心できると思う" }, { yes: "「憧れの人」だと思われたい", no: "「話しやすい人」だと思われたい" }, { yes: "自信を持って堂々と行動できる", no: "控えめに、謙虚に行動する" }, { yes: "ムリだと言われるほど燃える", no: "できると言われることを確実にやる" }, { yes: "自分が中心にいないと寂しい", no: "誰かのサポートをするほうが落ち着く" } ],
-            'H': [ { yes: "約束や時間は絶対に守る", no: "多少の遅れは気にしないでほしい" }, { yes: "ルールは守るためにあると思う", no: "ルールは古くなったら変えるべきだ" }, { yes: "まじめであることが一番大事だと思う", no: "要領がいいことが一番大事だと思う" }, { yes: "一度任されたことは絶対に投げ出さない", no: "しんどくなったら誰かに頼る" }, { yes: "地味なコツコツ作業も続けられる", no: "派手で目立つ仕事のほうが好き" }, { yes: "まじめでしっかりしているねと言われる", no: "自由で楽しそうだねと言われる" }, { yes: "責任感が強すぎて、ひとりで抱え込みがち", no: "甘えるのが上手で、人に頼むのがうまい" }, { yes: "コツコツ土台を作るのが自分の役目だ", no: "一発逆転のすごいことを狙いたい" }, { yes: "生活のリズムが整っている", no: "気分で生活リズムが変わりやすい" } ],
-            'I': [ { yes: "カバンにはいつも旅の準備がある気分", no: "家が一番のお気に入りスポットだ" }, { yes: "予定はあえて決めすぎないほうがいい", no: "予定はきっちり詰まっているほうがいい" }, { yes: "好奇心がすごくて、趣味がたくさんある", no: "一つのことに命をかけている" }, { yes: "「ダメ」と言われると逃げ出したくなる", no: "適度なルールがあるほうが安心する" }, { yes: "ピンときたほうにすぐ決める", no: "過去の例を調べてから慎重に決める" }, { yes: "深刻なときこそ、笑いや遊びがほしい", no: "どんな時でもマジメにやるべきだ" }, { yes: "変わっていくことこそが人生だ", no: "変わらないことこそが大切だ" }, { yes: "なんとかなるさ！と楽天的に考える", no: "最悪のことも考えて心配するほうだ" }, { yes: "どこへでも一人で行ける勇気がある", no: "誰かと一緒じゃないと不安になる" } ]
+        const matrixQuestions = [
+            // A: 奔流 × 9色彩
+            { attrId: 'A', desireId: 'A', optAttr: "考えるより先に体が動いている", optDesire: "心から夢中になれるものを見極めてから動く" },
+            { attrId: 'A', desireId: 'B', optAttr: "じっとしているより失敗してもいいから動く", optDesire: "誰にも脅かされない穏やかな環境を保ちたい" },
+            { attrId: 'A', desireId: 'C', optAttr: "新しいことに挑戦するのが大好き", optDesire: "大切な人との変わらぬ絆や日常を守りたい" },
+            { attrId: 'A', desireId: 'D', optAttr: "決めるのは早いほうだと思う", optDesire: "誰もが傷つかない優しい答えをじっくり探したい" },
+            { attrId: 'A', desireId: 'E', optAttr: "みんなをリードして引っ張りたい", optDesire: "誰にも干渉されず自分だけの領域を守りたい" },
+            { attrId: 'A', desireId: 'F', optAttr: "変わることは成長だと思う", optDesire: "自然体で無理のない心地よいバランスを保ちたい" },
+            { attrId: 'A', desireId: 'G', optAttr: "ハラハラする環境のほうが燃える", optDesire: "確実に実力を証明し、高い評価を掴みたい" },
+            { attrId: 'A', desireId: 'H', optAttr: "ライバルがいるほうが頑張れる", optDesire: "誰も思いつかない革新的なアイデアで驚かせたい" },
+            { attrId: 'A', desireId: 'I', optAttr: "「まずはやってみよう！」が口癖", optDesire: "あらゆる枠から解放され、無限の可能性を試したい" },
+
+            // B: 円環 × 9色彩
+            { attrId: 'B', desireId: 'A', optAttr: "ケンカになるくらいなら自分がゆずる", optDesire: "胸が熱くなるほど夢中なことには全力でぶつかりたい" },
+            { attrId: 'B', desireId: 'B', optAttr: "みんなが納得するまで話し合いたい", optDesire: "余計な波風を立てず、静かで平穏な時間を過ごしたい" },
+            { attrId: 'B', desireId: 'C', optAttr: "場の空気を読むのは得意だ", optDesire: "その場しのぎより、一生続く深い絆を大切にしたい" },
+            { attrId: 'B', desireId: 'D', optAttr: "相談に乗ったり仲裁したりが多い", optDesire: "純粋な思いやりが報われる優しい世界を作りたい" },
+            { attrId: 'B', desireId: 'E', optAttr: "場の雰囲気を壊す人は苦手だ", optDesire: "周囲に合わせすぎず、独立した自分の世界を持ちたい" },
+            { attrId: 'B', desireId: 'F', optAttr: "自分の得より、みんなの幸せが大事", optDesire: "心身ともに自然体でいられる癒やしの空間がほしい" },
+            { attrId: 'B', desireId: 'G', optAttr: "いつもニコニコしているように気をつけている", optDesire: "自分の能力を最大限に発揮し、周囲から称賛されたい" },
+            { attrId: 'B', desireId: 'H', optAttr: "なかよく協力することが一番大事", optDesire: "停滞した空気を打ち破るような刺激的な変化がほしい" },
+            { attrId: 'B', desireId: 'I', optAttr: "場の空気が悪いとソワソワする", optDesire: "しがらみから離れ、どこへでも羽ばたける自由がほしい" },
+
+            // C: 慈愛 × 9色彩
+            { attrId: 'C', desireId: 'A', optAttr: "友達の悩みを自分のことのように感じる", optDesire: "自分の内側から湧き上がる情熱を何より優先したい" },
+            { attrId: 'C', desireId: 'B', optAttr: "「ありがとう」と言われるのが一番うれしい", optDesire: "誰にも気を遣わず、静かに心を休める時間がほしい" },
+            { attrId: 'C', desireId: 'C', optAttr: "誰かのために頑張るのが好き", optDesire: "大切な人との温かい記憶を永遠に守り抜きたい" },
+            { attrId: 'C', desireId: 'D', optAttr: "人のお世話をするのが好き", optDesire: "争いのない、優しさに満ちた理想郷を夢見ている" },
+            { attrId: 'C', desireId: 'E', optAttr: "理屈より「気持ち」が大事だと思う", optDesire: "他人に踏み込まれない確固たる自分の城を築きたい" },
+            { attrId: 'C', desireId: 'F', optAttr: "困っている人は放っておけない", optDesire: "無理をせず、自然と調和した穏やかな日々を送りたい" },
+            { attrId: 'C', desireId: 'G', optAttr: "あたたかい人間関係の中で頑張れる", optDesire: "目に見える大きな成果を上げ、栄光を掴み取りたい" },
+            { attrId: 'C', desireId: 'H', optAttr: "聞き上手だねとよく言われる", optDesire: "常識を覆すような斬新な閃きで世界を驚かせたい" },
+            { attrId: 'C', desireId: 'I', optAttr: "情に流されやすいところがある", optDesire: "何にも縛られず、自分の可能性をどこまでも広げたい" },
+
+            // D: 叡智 × 9色彩
+            { attrId: 'D', desireId: 'A', optAttr: "証拠がない話はあまり信じない", optDesire: "理屈を超えて心が燃え上がるものに身を投じたい" },
+            { attrId: 'D', desireId: 'B', optAttr: "感情的なケンカは無駄だと思う", optDesire: "思考を止め、ただ穏やかで静寂な安らぎに包まれたい" },
+            { attrId: 'D', desireId: 'C', optAttr: "「なんでこうなるの？」を究めたい", optDesire: "理屈よりも、大切な人との変わらぬ絆を信じたい" },
+            { attrId: 'D', desireId: 'D', optAttr: "いつも落ち着いているねと言われる", optDesire: "正しさよりも、優しさが一番に選ばれる世界を望む" },
+            { attrId: 'D', desireId: 'E', optAttr: "問題を整理したり図にしたりするのが得意", optDesire: "誰の意見にも左右されない孤高の自由を貫きたい" },
+            { attrId: 'D', desireId: 'F', optAttr: "常に「もっといい方法」を探している", optDesire: "効率ばかり追わず、自然体で心地よい調和を大切にしたい" },
+            { attrId: 'D', desireId: 'G', optAttr: "しっかり準備してから勝負に出る", optDesire: "圧倒的な実力を示し、誰もが認める成功を手にしたい" },
+            { attrId: 'D', desireId: 'H', optAttr: "間違いを指摘されると「勉強になった」と思う", optDesire: "退屈な日常を一変させる革新的な刺激を求めている" },
+            { attrId: 'D', desireId: 'I', optAttr: "知りたい！という気持ちがやる気になる", optDesire: "既存の枠組みを飛び越え、果てなき自由へ羽ばたきたい" },
+
+            // E: 幻影 × 9色彩
+            { attrId: 'E', desireId: 'A', optAttr: "「普通」と言われるのはうれしくない", optDesire: "自分を心から夢中にさせる情熱の源泉を追い求めたい" },
+            { attrId: 'E', desireId: 'B', optAttr: "自分だけのオリジナルな表現をしたい", optDesire: "誰にも邪魔されない、静かで平和な安らぎの中にいたい" },
+            { attrId: 'E', desireId: 'C', optAttr: "おしゃれや美しさが判断の基準になる", optDesire: "見た目や感性以上に、決して壊れない深い絆を願っている" },
+            { attrId: 'E', desireId: 'D', optAttr: "一人でぼーっと空想する時間が大切", optDesire: "誰もが思いやりを持って笑い合える優しい世界を夢見る" },
+            { attrId: 'E', desireId: 'E', optAttr: "言葉にできない感覚を大事にしたい", optDesire: "他者の干渉を一切受けない、完全な独立を守り抜きたい" },
+            { attrId: 'E', desireId: 'F', optAttr: "「センスいい」と言われるのが最高にうれしい", optDesire: "飾らず自然体でいられる、心身の癒やしと調和を求める" },
+            { attrId: 'E', desireId: 'G', optAttr: "夢や理想を語るほうが楽しい", optDesire: "現実の世界で確かな評価と輝かしい成功を勝ち取りたい" },
+            { attrId: 'E', desireId: 'H', optAttr: "不思議な人だねと言われたことがある", optDesire: "世界をあっといわせるような革新的な変化を起こしたい" },
+            { attrId: 'E', desireId: 'I', optAttr: "ルールを壊して新しいことをしたくなる", optDesire: "あらゆる制限から解き放たれ、無限の空を自由に飛びたい" },
+
+            // F: 深淵 × 9色彩
+            { attrId: 'F', desireId: 'A', optAttr: "一つのことをトコトン深く究めたい", optDesire: "全身全霊で燃え尽きるような熱い情熱を味わいたい" },
+            { attrId: 'F', desireId: 'B', optAttr: "何時間でも同じことに集中できる", optDesire: "緊張を解き、心から安心できる平穏な休息を大切にしたい" },
+            { attrId: 'F', desireId: 'C', optAttr: "「プロっぽい」「職人」と言われる", optDesire: "技術や成果以上に、大切な人との永遠の絆を守りたい" },
+            { attrId: 'F', desireId: 'D', optAttr: "細かいところまでしっかりこだわりたい", optDesire: "厳しさよりも、温かな優しさで満たされた環境を望む" },
+            { attrId: 'F', desireId: 'E', optAttr: "自分なりのルーティンを崩したくない", optDesire: "誰にも縛られず、自分だけの孤高の領域を確立したい" },
+            { attrId: 'F', desireId: 'F', optAttr: "黙って集中してやりたい", optDesire: "周囲と穏やかに調和し、自然体で癒やしを与えたい" },
+            { attrId: 'F', desireId: 'G', optAttr: "「完璧にやりたい」気持ちが強い", optDesire: "努力が広く認められ、輝かしい名誉と成功を掴みたい" },
+            { attrId: 'F', desireId: 'H', optAttr: "一人が好きで、孤独を感じにくい", optDesire: "日常の停滞を打ち破るような鮮烈な閃きと刺激がほしい" },
+            { attrId: 'F', desireId: 'I', optAttr: "静かに、長く続くやる気を持っている", optDesire: "一つの枠に収まらず、果てなき可能性へ飛び出したい" },
+
+            // G: 覇道 × 9色彩
+            { attrId: 'G', desireId: 'A', optAttr: "やるなら常にトップを目指したい", optDesire: "勝敗よりも、心が震えるほど夢中になれるものを追いたい" },
+            { attrId: 'G', desireId: 'B', optAttr: "褒められるほど、どんどん伸びるタイプ", optDesire: "競争から離れ、誰にも脅かされない静かな安らぎがほしい" },
+            { attrId: 'G', desireId: 'C', optAttr: "自分の名前や存在を世に広めたい", optDesire: "名声よりも、身近な大切な人との変わらぬ絆を守りたい" },
+            { attrId: 'G', desireId: 'D', optAttr: "すごい影響力がある人に憧れる", optDesire: "強さよりも、純粋な優しさが報われる平和な世界を願う" },
+            { attrId: 'G', desireId: 'E', optAttr: "競い合うことで強くなれると思う", optDesire: "他人の目を気にせず、完全に独立した自分の領域を守りたい" },
+            { attrId: 'G', desireId: 'F', optAttr: "「憧れの人」だと思われたい", optDesire: "背伸びせず自然体でいられる、心地よい調和を大切にしたい" },
+            { attrId: 'G', desireId: 'G', optAttr: "自信を持って堂々と行動できる", optDesire: "自分の力を証明し、誰もが羨む栄光と成功を手にしたい" },
+            { attrId: 'G', desireId: 'H', optAttr: "ムリだと言われるほど燃える", optDesire: "誰も見たことのない革新的なアイデアで時代を動かしたい" },
+            { attrId: 'G', desireId: 'I', optAttr: "自分が中心にいないと寂しい", optDesire: "立場や役割から解放され、どこへでも行ける自由がほしい" },
+
+            // H: 堅牢 × 9色彩
+            { attrId: 'H', desireId: 'A', optAttr: "約束や時間は絶対に守る", optDesire: "予定調和を超えて、心が熱く燃え上がる体験を追い求めたい" },
+            { attrId: 'H', desireId: 'B', optAttr: "ルールは守るためにあると思う", optDesire: "義務感から離れ、心から安らげる穏やかな休息を求めている" },
+            { attrId: 'H', desireId: 'C', optAttr: "まじめであることが一番大事だと思う", optDesire: "正しさ以上に、大切な人との温かい絆を永遠に守り抜きたい" },
+            { attrId: 'H', desireId: 'D', optAttr: "一度任されたことは絶対に投げ出さない", optDesire: "厳格さよりも、思いやりにあふれた優しい世界を望んでいる" },
+            { attrId: 'H', desireId: 'E', optAttr: "地味なコツコツ作業も続けられる", optDesire: "誰の指図も受けない、完全に独立した自分の領域がほしい" },
+            { attrId: 'H', desireId: 'F', optAttr: "まじめでしっかりしているねと言われる", optDesire: "肩の力を抜いて自然体でいられる、癒やしと調和を求める" },
+            { attrId: 'H', desireId: 'G', optAttr: "責任感が強すぎて、ひとりで抱え込みがち", optDesire: "自分の実力を存分に発揮し、輝かしい評価と成功を掴みたい" },
+            { attrId: 'H', desireId: 'H', optAttr: "コツコツ土台を作るのが自分の役目だ", optDesire: "マンネリを吹き飛ばすような革新的な刺激と変化を望む" },
+            { attrId: 'H', desireId: 'I', optAttr: "生活のリズムが整っている", optDesire: "決まった枠組みから飛び出し、果てなき自由を味わいたい" },
+
+            // I: 自由 × 9色彩
+            { attrId: 'I', desireId: 'A', optAttr: "カバンにはいつも旅の準備がある気分", optDesire: "これだと思える一つの情熱に、全力で夢中になってみたい" },
+            { attrId: 'I', desireId: 'B', optAttr: "予定はあえて決めすぎないほうがいい", optDesire: "変化の少ない、心からホッとできる静かな安らぎがほしい" },
+            { attrId: 'I', desireId: 'C', optAttr: "好奇心がすごくて、趣味がたくさんある", optDesire: "新しい出会いよりも、大切な人との変わらぬ絆を永遠に守りたい" },
+            { attrId: 'I', desireId: 'D', optAttr: "「ダメ」と言われると逃げ出したくなる", optDesire: "誰もが傷つかず、優しさが循環する理想の世界を夢見ている" },
+            { attrId: 'I', desireId: 'E', optAttr: "ピンときたほうにすぐ決める", optDesire: "誰にも踏み込まれない、孤高で独立した自分の城を守りたい" },
+            { attrId: 'I', desireId: 'F', optAttr: "深刻なときこそ、笑いや遊びがほしい", optDesire: "心と体が自然と調和し、穏やかに癒やされる日々を望む" },
+            { attrId: 'I', desireId: 'G', optAttr: "変わっていくことこそが人生だ", optDesire: "確かな実績を積み上げ、周囲から称賛される成功を掴みたい" },
+            { attrId: 'I', desireId: 'H', optAttr: "なんとかなるさ！と楽天的に考える", optDesire: "世界を驚かせるような劇的で革新的な閃きを生み出したい" },
+            { attrId: 'I', desireId: 'I', optAttr: "どこへでも一人で行ける勇気がある", optDesire: "あらゆる制限から解放され、無限の可能性へ羽ばたき続けたい" }
+        ];
+
+        const KANJI_PHASES = ['第一', '第二', '第三', '第四', '第五', '第六', '第七', '第八', '第九'];
+        const MAX_SCORE_PER_AXIS = 27;
+
+        const AppState = {
+            mode: 'quiz', // 'quiz' | 'catalog' | 'shared'
+            quizQueue: [],
+            answers: [],
+            currentIndex: 0,
+            attrScores: {},
+            desireScores: {},
+            attrStrongCounts: {},
+            desireStrongCounts: {},
+            resultTid: null,
+            resultDid: null,
+            activeRadarTab: 'attr', // 'attr' | 'desire'
+            cutinTimer: null,
+            isCutinActive: false
         };
 
-        let currentAnswers = []; 
-        let quizQueue = []; 
-        let currentQIdx = 0;
-        let lastScores = {};
-
         function showSection(id) {
+            hideCutinImmediate();
             ['start-screen', 'quiz-screen', 'result-screen', 'catalog-screen'].forEach(s => {
                 const el = document.getElementById(s);
-                if(el) el.classList.add('hidden');
+                if (el) el.classList.add('hidden');
             });
             const target = document.getElementById(id);
-            if(target) target.classList.remove('hidden');
-            if(id === 'catalog-screen') renderCatalog();
+            if (target) target.classList.remove('hidden');
+            if (id === 'catalog-screen') renderCatalog();
             window.scrollTo(0, 0);
         }
 
         function startQuiz() {
-            quizQueue = [];
-            Object.keys(attributeQuestions).forEach(attrId => {
-                attributeQuestions[attrId].forEach((q, idx) => {
-                    quizQueue.push({ attrId, ...q, qIdxInAttr: idx });
-                });
-            });
-            for (let i = quizQueue.length - 1; i > 0; i--) {
+            AppState.mode = 'quiz';
+            AppState.quizQueue = matrixQuestions.map(q => ({
+                ...q,
+                isSwapped: Math.random() < 0.5
+            }));
+            for (let i = AppState.quizQueue.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
-                [quizQueue[i], quizQueue[j]] = [quizQueue[j], quizQueue[i]];
+                [AppState.quizQueue[i], AppState.quizQueue[j]] = [AppState.quizQueue[j], AppState.quizQueue[i]];
             }
-            currentQIdx = 0;
-            currentAnswers = [];
+            AppState.currentIndex = 0;
+            AppState.answers = [];
+            AppState.activeRadarTab = 'attr';
             showSection('quiz-screen');
             renderQuestion();
         }
 
-        function renderQuestion() {
-            const q = quizQueue[currentQIdx];
-            if(!q) return;
-            document.getElementById('choice-a').textContent = q.yes;
-            document.getElementById('choice-b').textContent = q.no;
-            document.getElementById('q-counter').textContent = `Question ${currentQIdx + 1} / 81`;
-            document.getElementById('progress').style.width = `${((currentQIdx + 1) / 81) * 100}%`;
-            const undoBtn = document.getElementById('undo-btn');
-            undoBtn.style.opacity = currentAnswers.length > 0 ? "1" : "0";
-            undoBtn.style.pointerEvents = currentAnswers.length > 0 ? "auto" : "none";
+        function renderNineTailsProgress() {
+            const container = document.getElementById('nine-tails-progress');
+            if (!container) return;
+            const litCount = Math.floor(AppState.currentIndex / 9);
+            container.innerHTML = desires.map((d, i) => {
+                const isLit = i < litCount;
+                const fill = isLit ? d.hex : '#e2e8f0';
+                const stroke = isLit ? (d.hex === '#020617' ? '#475569' : d.hex) : '#cbd5e1';
+                const glowColor = d.hex === '#020617' ? 'rgba(30, 41, 59, 0.78)' : d.hex;
+                const filterStyle = isLit ? `filter: drop-shadow(0 0 6px ${glowColor});` : '';
+                return `
+                    <div class="tail-slot ${isLit ? 'lit' : 'unlit'}" title="第${i + 1}の尾：${d.name}">
+                        <svg viewBox="0 0 40 54" class="w-6 h-8 sm:w-7 sm:h-9 overflow-visible" style="${filterStyle}">
+                            <path d="M20,50 C31,38 36,22 20,4 C4,22 9,38 20,50 Z" fill="${fill}" fill-opacity="${isLit ? 0.92 : 0.65}" stroke="${stroke}" stroke-width="1.4" />
+                            ${isLit ? `<path d="M20,44 C25,36 27,26 20,16 C13,26 15,36 20,44 Z" fill="#ffffff" fill-opacity="0.28" />` : ''}
+                        </svg>
+                    </div>
+                `;
+            }).join('');
         }
 
-        function answer(isYes) {
-            const q = quizQueue[currentQIdx];
-            currentAnswers.push({ ...q, isYes });
-            currentQIdx++;
-            if (currentQIdx >= 81) {
+        function renderQuestion() {
+            const q = AppState.quizQueue[AppState.currentIndex];
+            if (!q) return;
+
+            const topText = q.isSwapped ? q.optDesire : q.optAttr;
+            const bottomText = q.isSwapped ? q.optAttr : q.optDesire;
+
+            document.getElementById('choice-top').textContent = topText;
+            document.getElementById('choice-bottom').textContent = bottomText;
+            document.getElementById('q-counter').textContent = `Question ${AppState.currentIndex + 1} / 81`;
+            document.getElementById('progress').style.width = `${((AppState.currentIndex + 1) / 81) * 100}%`;
+
+            const currentTail = Math.min(Math.floor(AppState.currentIndex / 9) + 1, 9);
+            const inPhasePos = (AppState.currentIndex % 9) + 1;
+            const phaseEl = document.getElementById('phase-indicator');
+            if (phaseEl) {
+                phaseEl.textContent = `第${currentTail}の尾 覚醒中 (${inPhasePos}/9)`;
+            }
+
+            renderNineTailsProgress();
+
+            const undoBtn = document.getElementById('undo-btn');
+            undoBtn.style.opacity = AppState.answers.length > 0 ? "1" : "0";
+            undoBtn.style.pointerEvents = AppState.answers.length > 0 ? "auto" : "none";
+        }
+
+        function showPhaseCutin(phase) {
+            const overlay = document.getElementById('phase-cutin');
+            const visual = document.getElementById('cutin-visual');
+            const colorNameEl = document.getElementById('cutin-color-name');
+            const msgEl = document.getElementById('cutin-message');
+            if (!overlay || !visual || !msgEl) return;
+
+            hideCutinImmediate();
+
+            const d = desires[phase - 1];
+            const remaining = 9 - phase;
+            const glowColor = d.hex === '#020617' ? '#94a3b8' : d.hex;
+            const strokeColor = d.hex === '#020617' ? '#e2e8f0' : d.hex;
+
+            visual.innerHTML = `
+                <svg viewBox="0 0 80 108" class="w-20 h-28 overflow-visible tail-bloom-anim" style="filter: drop-shadow(0 0 18px ${glowColor});">
+                    <path d="M40,100 C62,76 72,44 40,8 C8,44 18,76 40,100 Z" fill="${d.hex}" stroke="${strokeColor}" stroke-width="2" />
+                    <path d="M40,88 C51,70 55,48 40,26 C25,48 29,70 40,88 Z" fill="#ffffff" fill-opacity="0.32" />
+                </svg>
+            `;
+            colorNameEl.textContent = `${d.name} ─ ${d.desc}`;
+            msgEl.textContent = `${KANJI_PHASES[phase - 1]}の尾、開眼 ── 残り${remaining}本`;
+
+            AppState.isCutinActive = true;
+            const card = overlay.querySelector('.cutin-card');
+            if (card) {
+                card.style.animation = 'none';
+                void card.offsetWidth;
+                card.style.animation = '';
+            }
+            overlay.setAttribute('aria-hidden', 'false');
+            overlay.classList.add('visible');
+
+            AppState.cutinTimer = setTimeout(() => {
+                skipCutin();
+            }, 1200);
+        }
+
+        function skipCutin() {
+            if (AppState.cutinTimer) {
+                clearTimeout(AppState.cutinTimer);
+                AppState.cutinTimer = null;
+            }
+            const overlay = document.getElementById('phase-cutin');
+            if (overlay) {
+                overlay.classList.remove('visible');
+                overlay.setAttribute('aria-hidden', 'true');
+            }
+            AppState.isCutinActive = false;
+        }
+
+        function hideCutinImmediate() {
+            if (AppState.cutinTimer) {
+                clearTimeout(AppState.cutinTimer);
+                AppState.cutinTimer = null;
+            }
+            const overlay = document.getElementById('phase-cutin');
+            if (overlay) {
+                overlay.classList.remove('visible');
+                overlay.setAttribute('aria-hidden', 'true');
+            }
+            AppState.isCutinActive = false;
+        }
+
+        // topPts: 3 = 強く上, 2 = やや上, 1 = やや下, 0 = 強く下
+        function answer(topPts) {
+            if (AppState.isCutinActive) return;
+            const q = AppState.quizQueue[AppState.currentIndex];
+            if (!q) return;
+
+            const attrPts = q.isSwapped ? (3 - topPts) : topPts;
+            const desirePts = 3 - attrPts;
+
+            AppState.answers.push({
+                attrId: q.attrId,
+                desireId: q.desireId,
+                optAttr: q.optAttr,
+                optDesire: q.optDesire,
+                isSwapped: q.isSwapped,
+                attrPts,
+                desirePts
+            });
+
+            AppState.currentIndex++;
+
+            if (AppState.currentIndex >= 81) {
+                AppState.mode = 'quiz';
                 calculateScoresAndRender();
-                showSection('result-screen');
             } else {
                 renderQuestion();
+                if (AppState.currentIndex % 9 === 0) {
+                    showPhaseCutin(AppState.currentIndex / 9);
+                }
             }
         }
 
         function undo() {
-            if (currentAnswers.length === 0) return;
-            currentAnswers.pop();
-            currentQIdx--;
+            if (AppState.answers.length === 0) return;
+            hideCutinImmediate();
+            AppState.answers.pop();
+            AppState.currentIndex--;
             renderQuestion();
         }
 
+        function computeScores() {
+            const attrScores = {};
+            const desireScores = {};
+            const attrStrongCounts = {};
+            const desireStrongCounts = {};
+
+            traits.forEach(t => {
+                attrScores[t.id] = 0;
+                attrStrongCounts[t.id] = 0;
+            });
+            desires.forEach(d => {
+                desireScores[d.id] = 0;
+                desireStrongCounts[d.id] = 0;
+            });
+
+            AppState.answers.forEach(ans => {
+                attrScores[ans.attrId] += ans.attrPts;
+                desireScores[ans.desireId] += ans.desirePts;
+                if (ans.attrPts === 3) attrStrongCounts[ans.attrId]++;
+                if (ans.desirePts === 3) desireStrongCounts[ans.desireId]++;
+            });
+
+            AppState.attrScores = attrScores;
+            AppState.desireScores = desireScores;
+            AppState.attrStrongCounts = attrStrongCounts;
+            AppState.desireStrongCounts = desireStrongCounts;
+        }
+
+        function pickWinner(scores, strongCounts) {
+            const ids = Object.keys(scores);
+            let maxScore = -1;
+            ids.forEach(id => {
+                if (scores[id] > maxScore) maxScore = scores[id];
+            });
+            let candidates = ids.filter(id => scores[id] === maxScore);
+            if (candidates.length > 1) {
+                let maxStrong = -1;
+                candidates.forEach(id => {
+                    if (strongCounts[id] > maxStrong) maxStrong = strongCounts[id];
+                });
+                candidates = candidates.filter(id => strongCounts[id] === maxStrong);
+            }
+            return candidates[Math.floor(Math.random() * candidates.length)];
+        }
+
         function calculateScoresAndRender() {
-            const scores = {};
-            traits.forEach(t => scores[t.id] = 0);
-            currentAnswers.forEach(ans => {
-                if (ans.isYes) scores[ans.attrId]++;
-            });
-            let maxId = 'A', minId = 'A', maxVal = -1, minVal = 10;
-            Object.keys(scores).forEach(id => {
-                if (scores[id] > maxVal) { maxVal = scores[id]; maxId = id; }
-                if (scores[id] < minVal) { minVal = scores[id]; minId = id; }
-            });
-            if (maxId === minId) minId = Object.keys(scores).find(id => id !== maxId) || 'B';
-            
-            lastScores = scores;
-            renderResult(maxId, minId, scores);
+            computeScores();
+            const tid = pickWinner(AppState.attrScores, AppState.attrStrongCounts);
+            const did = pickWinner(AppState.desireScores, AppState.desireStrongCounts);
+            renderResult(tid, did);
         }
 
         function recalculateAndScroll() {
+            AppState.mode = 'quiz';
             calculateScoresAndRender();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        function renderResult(tid, did, allScores) {
+        function openCatalogResult(tid, did) {
+            AppState.mode = 'catalog';
+            renderResult(tid, did);
+        }
+
+        function drawRadarChart(scores, tabMode) {
+            const isAttr = tabMode === 'attr';
+            const items = isAttr ? traits : desires;
+            const winnerId = isAttr ? AppState.resultTid : AppState.resultDid;
+            const dObj = desires.find(x => x.id === AppState.resultDid);
+            const accentHex = isAttr ? '#ea580c' : (dObj ? dObj.hex : '#ea580c');
+            const strokeHex = accentHex === '#020617' ? '#1e293b' : accentHex;
+
+            const cx = 200;
+            const cy = 190;
+            const maxR = 112;
+            const labelR = 148;
+            const levels = [
+                { ratio: 1 / 3, label: '33%' },
+                { ratio: 2 / 3, label: '66%' },
+                { ratio: 1, label: '100%' }
+            ];
+
+            const getPoint = (index, radius) => {
+                const angle = ((index * 40) - 90) * (Math.PI / 180);
+                return {
+                    x: cx + radius * Math.cos(angle),
+                    y: cy + radius * Math.sin(angle)
+                };
+            };
+
+            // 33% / 66% / 100% ガイドライン（9角形）
+            const guidePolygons = levels.map((lv, idx) => {
+                const pts = items.map((_, i) => {
+                    const p = getPoint(i, maxR * lv.ratio);
+                    return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
+                }).join(' ');
+                const dash = idx < 2 ? 'stroke-dasharray="3,3"' : '';
+                const labelY = (cy - maxR * lv.ratio - 3).toFixed(1);
+                return `
+                    <polygon points="${pts}" fill="none" stroke="${idx === 2 ? '#cbd5e1' : '#e2e8f0'}" stroke-width="${idx === 2 ? 1.4 : 1}" ${dash} />
+                    <text x="${cx + 4}" y="${labelY}" font-size="8.5" fill="#94a3b8" text-anchor="start">${lv.label}</text>
+                `;
+            }).join('');
+
+            // 中心から各頂点への軸線
+            const axisLines = items.map((_, i) => {
+                const p = getPoint(i, maxR);
+                return `<line x1="${cx}" y1="${cy}" x2="${p.x.toFixed(1)}" y2="${p.y.toFixed(1)}" stroke="#e2e8f0" stroke-width="1" />`;
+            }).join('');
+
+            // スコアポリゴンと頂点ドット
+            const dataPoints = items.map((item, i) => {
+                const val = (scores && scores[item.id]) || 0;
+                const r = (Math.min(val, MAX_SCORE_PER_AXIS) / MAX_SCORE_PER_AXIS) * maxR;
+                return { ...getPoint(i, r), item, val };
+            });
+
+            const scorePolygonPts = dataPoints.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+
+            const dots = dataPoints.map(p => {
+                const isWinner = p.item.id === winnerId;
+                return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isWinner ? 5 : 3.5}" fill="${isWinner ? strokeHex : '#ffffff'}" stroke="${strokeHex}" stroke-width="2" />`;
+            }).join('');
+
+            // 頂点ラベル
+            const labels = items.map((item, i) => {
+                const lp = getPoint(i, labelR);
+                const val = (scores && scores[item.id]) || 0;
+                const isWinner = item.id === winnerId;
+                const labelColor = isWinner ? strokeHex : '#475569';
+                const subColor = isWinner ? strokeHex : '#94a3b8';
+                return `
+                    <g>
+                        <text x="${lp.x.toFixed(1)}" y="${(lp.y - 4).toFixed(1)}" text-anchor="middle" font-size="${isWinner ? 13 : 11.5}" font-weight="${isWinner ? 'bold' : '600'}" fill="${labelColor}" style="font-family:'Shippori Mincho', serif;">
+                            ${item.name}
+                        </text>
+                        <text x="${lp.x.toFixed(1)}" y="${(lp.y + 11).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="bold" fill="${subColor}">
+                            ${val}/${MAX_SCORE_PER_AXIS}
+                        </text>
+                    </g>
+                `;
+            }).join('');
+
+            return `
+                <svg viewBox="0 0 400 380" class="w-full max-w-[380px] h-auto select-none" role="img" aria-label="${isAttr ? '表の顔（属性）' : '内なる欲求（色彩）'}の9角形レーダーチャート">
+                    ${guidePolygons}
+                    ${axisLines}
+                    <polygon points="${scorePolygonPts}" fill="${accentHex}" fill-opacity="0.22" stroke="${strokeHex}" stroke-width="2.4" stroke-linejoin="round" />
+                    ${dots}
+                    ${labels}
+                </svg>
+            `;
+        }
+
+        function switchRadarTab(tab) {
+            AppState.activeRadarTab = tab;
+            renderRadarSection();
+        }
+
+        function renderRadarSection() {
+            const tabAttr = document.getElementById('radar-tab-attr');
+            const tabDesire = document.getElementById('radar-tab-desire');
+            const chartContainer = document.getElementById('radar-chart-container');
+            const scoresGrid = document.getElementById('radar-scores-grid');
+            if (!chartContainer || !scoresGrid) return;
+
+            const isAttr = AppState.activeRadarTab === 'attr';
+            if (tabAttr) tabAttr.classList.toggle('active', isAttr);
+            if (tabDesire) tabDesire.classList.toggle('active', !isAttr);
+
+            const scores = isAttr ? AppState.attrScores : AppState.desireScores;
+            const items = isAttr ? traits : desires;
+            const winnerId = isAttr ? AppState.resultTid : AppState.resultDid;
+
+            chartContainer.innerHTML = drawRadarChart(scores, AppState.activeRadarTab);
+
+            scoresGrid.innerHTML = items.map(item => {
+                const score = scores[item.id] || 0;
+                const pct = Math.round((score / MAX_SCORE_PER_AXIS) * 100);
+                const isWinner = item.id === winnerId;
+                const highlightColor = isAttr ? '#9a3412' : item.hex;
+                return `
+                    <div class="text-center p-2 rounded-xl border ${isWinner ? 'bg-orange-50 border-orange-200' : 'bg-slate-50/70 border-transparent'}">
+                        <div class="text-[10px] font-bold mb-0.5" style="color:${isWinner ? highlightColor : '#64748b'}">${item.name}</div>
+                        <div class="text-xs font-bold" style="color:${isWinner ? highlightColor : '#334155'}">${score}<span class="text-[9px] text-slate-400">/${MAX_SCORE_PER_AXIS}</span></div>
+                        <div class="text-[9px] text-slate-400">${pct}%</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderCoreQuestion(tid, did) {
+            const container = document.getElementById('core-question-body');
+            if (!container) return;
+
             const t = traits.find(x => x.id === tid);
             const d = desires.find(x => x.id === did);
-            
+            const coreAns = AppState.answers.find(a => a.attrId === tid && a.desireId === did);
+
+            if (!coreAns || !t || !d) {
+                container.innerHTML = "";
+                return;
+            }
+
+            const isAttrLeaning = coreAns.attrPts >= 2;
+            const choiceLabels = {
+                3: `強く「${t.name}（表の顔）」側を選択`,
+                2: `やや「${t.name}（表の顔）」側を選択`,
+                1: `やや「${d.name}（内なる欲求）」側を選択`,
+                0: `強く「${d.name}（内なる欲求）」側を選択`
+            };
+
+            const subComment = isAttrLeaning
+                ? `あなたの表の顔「${t.name}」と内なる欲求「${d.name}」が真っ向から向き合ったこの問いで、あなたは【行動・スタイル（表の顔）】を優先しました。胸の奥に「${d.name}」という願いを宿しながらも、現実の局面では「${t.name}」としての振る舞いを貫こうとする確かな自己規律と実行力が際立っています。時折、心の奥にある「${d.name}」の声にもそっと耳を傾けることで、さらなる調和が生まれるでしょう。`
+                : `あなたの表の顔「${t.name}」と内なる欲求「${d.name}」が真っ向から向き合ったこの問いで、あなたは【本音・願い（内なる欲求）】を優先しました。普段は周囲から「${t.name}」として見られつつも、本当に大切な選択では「${d.name}」という魂の渇望に正直であろうとする芯の強さを持っています。その譲れない本音の炎こそが、あなたの人生を動かす真の原動力です。`;
+
+            const desireBadgeColor = d.hex === '#020617' ? '#1e293b' : d.hex;
+
+            container.innerHTML = `
+                <div class="text-center mb-5">
+                    <span class="inline-block text-xs font-bold px-4 py-1.5 rounded-full bg-white border border-orange-200 text-orange-900 shadow-sm">
+                        ${choiceLabels[coreAns.attrPts]}（属性 +${coreAns.attrPts} / 色彩 +${coreAns.desirePts}）
+                    </span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                    <div class="p-5 rounded-2xl border-2 ${isAttrLeaning ? 'bg-white border-orange-400 shadow-sm' : 'bg-white/60 border-slate-100 opacity-75'}">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[10px] font-bold tracking-wider uppercase text-orange-700 bg-orange-50 px-2.5 py-0.5 rounded-full">表の顔：${t.name}</span>
+                            ${isAttrLeaning ? '<span class="text-[10px] font-bold text-orange-600">★ 優先した側</span>' : ''}
+                        </div>
+                        <p class="text-sm font-serif text-slate-800 leading-relaxed">${coreAns.optAttr}</p>
+                    </div>
+                    <div class="p-5 rounded-2xl border-2 ${!isAttrLeaning ? 'bg-white shadow-sm' : 'bg-white/60 border-slate-100 opacity-75'}" style="${!isAttrLeaning ? `border-color:${desireBadgeColor};` : ''}">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[10px] font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-slate-50" style="color:${desireBadgeColor}">内なる欲求：${d.name}</span>
+                            ${!isAttrLeaning ? `<span class="text-[10px] font-bold" style="color:${desireBadgeColor}">★ 優先した側</span>` : ''}
+                        </div>
+                        <p class="text-sm font-serif text-slate-800 leading-relaxed">${coreAns.optDesire}</p>
+                    </div>
+                </div>
+                <div class="bg-white/85 rounded-2xl p-5 border border-orange-100">
+                    <p class="text-xs font-bold text-orange-900 mb-2">
+                        ${isAttrLeaning ? '行動と本音のバランス：表の顔を貫くスタイル' : '行動と本音のバランス：内なる本音を重んじるスタイル'}
+                    </p>
+                    <p class="text-sm font-serif text-slate-700 leading-relaxed text-justify">${subComment}</p>
+                </div>
+            `;
+        }
+
+        function renderAnalysisSummary(tid) {
+            const summary = document.getElementById('analysis-summary');
+            if (!summary) return;
+            summary.innerHTML = traits.map(tr => {
+                const score = AppState.attrScores[tr.id] || 0;
+                const pct = Math.round((score / MAX_SCORE_PER_AXIS) * 100);
+                return `
+                    <div class="text-center p-2 rounded-xl ${tr.id === tid ? 'bg-orange-100' : 'bg-slate-50'}">
+                        <div class="text-[10px] font-bold text-slate-400 mb-1">${tr.name}</div>
+                        <div class="text-xs font-bold" style="color:${tr.id === tid ? '#9a3412' : '#64748b'}">${pct}%</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderResult(tid, did) {
+            const t = traits.find(x => x.id === tid);
+            const d = desires.find(x => x.id === did);
+            if (!t || !d) return;
+
+            AppState.resultTid = tid;
+            AppState.resultDid = did;
+
+            const modeBadge = document.getElementById('result-mode-badge');
+            if (modeBadge) {
+                if (AppState.mode === 'shared') {
+                    modeBadge.className = 'inline-block mb-4 px-4 py-1 rounded-full bg-orange-50 border border-orange-200 text-orange-800 text-xs font-bold';
+                    modeBadge.textContent = 'シェアされた診断結果を閲覧中';
+                } else if (AppState.mode === 'catalog') {
+                    modeBadge.className = 'inline-block mb-4 px-4 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-600 text-xs font-bold';
+                    modeBadge.textContent = '全タイプ一覧から閲覧中';
+                } else {
+                    modeBadge.className = 'hidden mb-4';
+                    modeBadge.textContent = '';
+                }
+            }
+
             document.getElementById('result-visual').innerHTML = drawFox(tid, d.hex, 250);
-            
-            // UI Update: Detailed titles with desc and theme
+
             document.getElementById('result-title-container').innerHTML = `
                 <div class="flex flex-col items-center">
                     <h2 class="text-3xl md:text-4xl font-serif text-slate-800 mb-1">${t.name}（${t.desc}）</h2>
@@ -714,10 +1439,13 @@
                     <span class="text-xs tracking-[0.2em] font-bold uppercase" style="color:${d.hex}">${d.theme}</span>
                 </div>
             `;
-            
+
             document.getElementById('result-catch').textContent = getCatchCopy(tid, did);
             document.getElementById('text-impression').textContent = t.impression;
             document.getElementById('text-desire').textContent = d.wish;
+
+            const copyLabel = document.getElementById('copy-url-label');
+            if (copyLabel) copyLabel.textContent = '結果URLをコピー';
 
             const catContainer = document.getElementById('category-analysis');
             catContainer.innerHTML = "";
@@ -725,7 +1453,7 @@
                 const item = document.createElement('div');
                 item.className = "analysis-item";
                 item.innerHTML = `
-                    <div class="analysis-num">${i+1}</div>
+                    <div class="analysis-num">${i + 1}</div>
                     <div class="analysis-content">
                         <div class="analysis-label">${categoryLabels[i]}</div>
                         <div class="analysis-text">${text}</div>
@@ -734,38 +1462,42 @@
                 catContainer.appendChild(item);
             });
 
-            // 相性データのレンダリング
             if (t.compatibility) {
                 document.getElementById('comp-m-work').textContent = t.compatibility.male.work;
                 document.getElementById('comp-m-love').textContent = t.compatibility.male.love;
                 document.getElementById('comp-m-marriage').textContent = t.compatibility.male.marriage;
-                
+
                 document.getElementById('comp-f-work').textContent = t.compatibility.female.work;
                 document.getElementById('comp-f-love').textContent = t.compatibility.female.love;
                 document.getElementById('comp-f-marriage').textContent = t.compatibility.female.marriage;
             }
 
-            const summary = document.getElementById('analysis-summary');
-            summary.innerHTML = "";
-            traits.forEach(tr => {
-                const score = (allScores && allScores[tr.id]) || 0;
-                const pct = Math.round((score / 9) * 100);
-                summary.innerHTML += `
-                    <div class="text-center p-2 rounded-xl ${tr.id === tid ? 'bg-orange-100' : 'bg-slate-50'}">
-                        <div class="text-[10px] font-bold text-slate-400 mb-1">${tr.name}</div>
-                        <div class="text-xs font-bold" style="color:${tr.id === tid ? '#9a3412' : '#64748b'}">${pct}%</div>
-                    </div>
-                `;
+            // モードに応じたUI表示制御（catalog / shared では診断専用要素を非表示）
+            const isQuizMode = AppState.mode === 'quiz';
+            ['radar-section', 'core-question-section', 'history-section', 'recalc-btn-wrap'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.toggle('hidden', !isQuizMode);
             });
+            const nonQuizCta = document.getElementById('non-quiz-cta');
+            if (nonQuizCta) nonQuizCta.classList.toggle('hidden', isQuizMode);
 
-            renderHistoryUI();
+            if (isQuizMode) {
+                renderRadarSection();
+                renderCoreQuestion(tid, did);
+                renderAnalysisSummary(tid);
+                renderHistoryUI();
+            }
+
             showSection('result-screen');
         }
 
         function renderHistoryUI() {
             const historyContainer = document.getElementById('history-container');
-            if(!historyContainer) return;
+            if (!historyContainer) return;
             historyContainer.innerHTML = "";
+
+            const desireOrder = desires.map(d => d.id);
+
             traits.forEach(tr => {
                 const attrGroup = document.createElement('div');
                 attrGroup.className = "attr-group";
@@ -776,47 +1508,107 @@
                                 <h4 class="text-sm font-bold text-slate-700">${tr.name}の側面</h4>
                                 <span class="theme-label">${tr.theme}</span>
                             </div>
-                            <span class="text-[10px] font-mono text-orange-600 font-bold">${(lastScores && lastScores[tr.id]) || 0} / 9</span>
+                            <span class="text-xs font-mono text-orange-600 font-bold">${AppState.attrScores[tr.id] || 0} / ${MAX_SCORE_PER_AXIS}</span>
                         </div>
                     </div>
                 `;
-                const attrAnswers = (currentAnswers.length > 0 ? currentAnswers : quizQueue)
+
+                const attrAnswers = AppState.answers
                     .filter(a => a.attrId === tr.id)
-                    .sort((a, b) => a.qIdxInAttr - b.qIdxInAttr);
+                    .sort((a, b) => desireOrder.indexOf(a.desireId) - desireOrder.indexOf(b.desireId));
 
                 attrAnswers.forEach(ans => {
+                    const dObj = desires.find(d => d.id === ans.desireId);
+                    const isAttrSide = ans.attrPts >= 2;
                     const item = document.createElement('div');
                     item.className = "history-item";
                     item.innerHTML = `
-                        <div onclick="toggleHistoryChoice('${ans.attrId}', ${ans.qIdxInAttr}, true)" class="history-choice ${ans.isYes ? 'choice-selected' : 'choice-unselected'}">
-                            ${ans.yes}
+                        <div class="history-texts">
+                            <div class="history-opt ${isAttrSide ? 'history-opt-active' : ''}">
+                                <span class="block text-[9px] text-orange-600 font-bold mb-0.5">${tr.name}（属性）</span>
+                                ${ans.optAttr}
+                            </div>
+                            <div class="history-opt ${!isAttrSide ? 'history-opt-active' : ''}">
+                                <span class="block text-[9px] font-bold mb-0.5" style="color:${dObj ? dObj.hex : '#64748b'}">${dObj ? dObj.name : ''}（色彩）</span>
+                                ${ans.optDesire}
+                            </div>
                         </div>
-                        <div onclick="toggleHistoryChoice('${ans.attrId}', ${ans.qIdxInAttr}, false)" class="history-choice ${!ans.isYes ? 'choice-selected' : 'choice-unselected'}">
-                            ${ans.no}
+                        <div class="history-scale-row">
+                            <button type="button" onclick="updateHistoryChoice('${ans.attrId}', '${ans.desireId}', 3)" class="history-scale-btn ${ans.attrPts === 3 ? 'active' : ''}">強く属性</button>
+                            <button type="button" onclick="updateHistoryChoice('${ans.attrId}', '${ans.desireId}', 2)" class="history-scale-btn ${ans.attrPts === 2 ? 'active' : ''}">やや属性</button>
+                            <button type="button" onclick="updateHistoryChoice('${ans.attrId}', '${ans.desireId}', 1)" class="history-scale-btn ${ans.attrPts === 1 ? 'active' : ''}">やや色彩</button>
+                            <button type="button" onclick="updateHistoryChoice('${ans.attrId}', '${ans.desireId}', 0)" class="history-scale-btn ${ans.attrPts === 0 ? 'active' : ''}">強く色彩</button>
                         </div>
                     `;
                     attrGroup.appendChild(item);
                 });
+
                 historyContainer.appendChild(attrGroup);
             });
         }
 
-        function toggleHistoryChoice(attrId, qIdxInAttr, isYes) {
-            const target = currentAnswers.find(a => a.attrId === attrId && a.qIdxInAttr === qIdxInAttr);
-            if (target && target.isYes !== isYes) {
-                target.isYes = isYes;
-                
-                // スコアの再計算（見た目の点数更新用）
-                const scores = {};
-                traits.forEach(t => scores[t.id] = 0);
-                currentAnswers.forEach(ans => {
-                    if (ans.isYes) scores[ans.attrId]++;
-                });
-                lastScores = scores;
-                
-                // 履歴部分だけを再描画（画面上部へスクロールしないように）
+        function updateHistoryChoice(attrId, desireId, newAttrPts) {
+            const target = AppState.answers.find(a => a.attrId === attrId && a.desireId === desireId);
+            if (target && target.attrPts !== newAttrPts) {
+                target.attrPts = newAttrPts;
+                target.desirePts = 3 - newAttrPts;
+                computeScores();
+                renderAnalysisSummary(AppState.resultTid);
                 renderHistoryUI();
             }
+        }
+
+        function getShareUrl() {
+            const base = window.location.href.split('?')[0].split('#')[0];
+            return `${base}?t=${AppState.resultTid}&d=${AppState.resultDid}`;
+        }
+
+        function copyShareUrl() {
+            if (!AppState.resultTid || !AppState.resultDid) return;
+            const url = getShareUrl();
+            const label = document.getElementById('copy-url-label');
+
+            const showCopied = () => {
+                if (!label) return;
+                label.textContent = 'コピーしました！';
+                setTimeout(() => {
+                    if (label) label.textContent = '結果URLをコピー';
+                }, 2200);
+            };
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url).then(showCopied).catch(() => {
+                    fallbackCopyText(url);
+                    showCopied();
+                });
+            } else {
+                fallbackCopyText(url);
+                showCopied();
+            }
+        }
+
+        function fallbackCopyText(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+        }
+
+        function shareOnX() {
+            if (!AppState.resultTid || !AppState.resultDid) return;
+            const t = traits.find(x => x.id === AppState.resultTid);
+            const d = desires.find(x => x.id === AppState.resultDid);
+            if (!t || !d) return;
+            const copy = getCatchCopy(t.id, d.id);
+            const text = `私の心炎九尾タイプは【${t.name} × ${d.name}】\n「${copy}」でした！\n#心炎九尾 #深層心理分析`;
+            const url = getShareUrl();
+            const intentUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+            window.open(intentUrl, '_blank', 'noopener,noreferrer');
         }
 
         function getCatchCopy(tid, did) {
@@ -858,7 +1650,7 @@
 
         function renderCatalog() {
             const list = document.getElementById('catalog-list');
-            if(!list) return;
+            if (!list) return;
             list.innerHTML = "";
             traits.forEach(t => {
                 const row = document.createElement('div');
@@ -880,7 +1672,7 @@
                 const desireGrid = `
                     <div class="catalog-desire-grid">
                         ${desires.map(d => `
-                            <div onclick="renderResult('${t.id}', '${d.id}', {})" class="group cursor-pointer p-4 bg-slate-50/50 hover:bg-white hover:shadow-lg hover:border-orange-200 border border-transparent rounded-2xl transition-all duration-300">
+                            <div onclick="openCatalogResult('${t.id}', '${d.id}')" class="group cursor-pointer p-4 bg-slate-50/50 hover:bg-white hover:shadow-lg hover:border-orange-200 border border-transparent rounded-2xl transition-all duration-300">
                                 <div class="flex justify-center mb-3">
                                     ${drawFox(t.id, d.hex, 60)}
                                 </div>
@@ -901,7 +1693,18 @@
 
         window.onload = () => {
             const mainVis = document.getElementById('main-visual');
-            if(mainVis) mainVis.innerHTML = drawFox(null, null, 250);
+            if (mainVis) mainVis.innerHTML = drawFox(null, null, 250);
+
+            const params = new URLSearchParams(window.location.search);
+            const rawT = (params.get('t') || '').toUpperCase();
+            const rawD = (params.get('d') || '').toUpperCase();
+            const isValidT = traits.some(x => x.id === rawT);
+            const isValidD = desires.some(x => x.id === rawD);
+
+            if (isValidT && isValidD) {
+                AppState.mode = 'shared';
+                renderResult(rawT, rawD);
+            }
         };
     </script>
 </body>
