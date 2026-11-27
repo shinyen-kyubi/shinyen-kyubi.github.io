@@ -1393,8 +1393,12 @@
                 const pct = Math.round((score / MAX_SCORE_PER_AXIS) * 100);
                 const isWinner = item.id === winnerId;
                 const highlightColor = isAttr ? '#9a3412' : item.hex;
+                const iconHtml = isAttr
+                    ? `<div class="flex justify-center mb-1">${drawCrestIcon(item.id, 15, isWinner ? highlightColor : '#64748b')}</div>`
+                    : '';
                 return `
                     <div class="text-center p-2 rounded-xl border ${isWinner ? 'bg-orange-50 border-orange-200' : 'bg-slate-50/70 border-transparent'}">
+                        ${iconHtml}
                         <div class="text-[10px] font-bold mb-0.5" style="color:${isWinner ? highlightColor : '#64748b'}">${item.name}</div>
                         <div class="text-xs font-bold" style="color:${isWinner ? highlightColor : '#334155'}">${score}<span class="text-[9px] text-slate-400">/${MAX_SCORE_PER_AXIS}</span></div>
                         <div class="text-[9px] text-slate-400">${pct}%</div>
@@ -1500,8 +1504,15 @@
 
             document.getElementById('result-visual').innerHTML = drawFox(tid, d.hex, 250);
 
+            const crestBgStyle = d.hex === '#020617'
+                ? 'background:#1e293b; border-color:#cbd5e1; color:#f8fafc;'
+                : `background:${d.hex}14; border-color:${d.hex}44; color:${d.hex};`;
+
             document.getElementById('result-title-container').innerHTML = `
                 <div class="flex flex-col items-center">
+                    <div class="inline-flex items-center justify-center w-12 h-12 rounded-full border mb-3 shadow-sm" style="${crestBgStyle}">
+                        ${drawCrestIcon(tid, 28)}
+                    </div>
                     <h2 class="text-3xl md:text-4xl font-serif text-slate-800 mb-1">${t.name}（${t.desc}）</h2>
                     <span class="text-xs tracking-[0.2em] font-bold text-orange-600 uppercase">${t.theme}</span>
                 </div>
@@ -1535,13 +1546,18 @@
             });
 
             if (t.compatibility) {
-                document.getElementById('comp-m-work').textContent = t.compatibility.male.work;
-                document.getElementById('comp-m-love').textContent = t.compatibility.male.love;
-                document.getElementById('comp-m-marriage').textContent = t.compatibility.male.marriage;
+                const formatComp = (name) => {
+                    const matched = traits.find(x => x.name === name);
+                    if (!matched) return name;
+                    return `<span class="inline-flex items-center gap-1.5">${drawCrestIcon(matched.id, 17, d.hex)}<span>${name}</span></span>`;
+                };
+                document.getElementById('comp-m-work').innerHTML = formatComp(t.compatibility.male.work);
+                document.getElementById('comp-m-love').innerHTML = formatComp(t.compatibility.male.love);
+                document.getElementById('comp-m-marriage').innerHTML = formatComp(t.compatibility.male.marriage);
 
-                document.getElementById('comp-f-work').textContent = t.compatibility.female.work;
-                document.getElementById('comp-f-love').textContent = t.compatibility.female.love;
-                document.getElementById('comp-f-marriage').textContent = t.compatibility.female.marriage;
+                document.getElementById('comp-f-work').innerHTML = formatComp(t.compatibility.female.work);
+                document.getElementById('comp-f-love').innerHTML = formatComp(t.compatibility.female.love);
+                document.getElementById('comp-f-marriage').innerHTML = formatComp(t.compatibility.female.marriage);
             }
 
             // モードに応じたUI表示制御（catalog / shared では診断専用要素を非表示）
@@ -1870,7 +1886,7 @@
             const d = desires.find(x => x.id === AppState.resultDid);
             if (!t || !d) return;
             const copy = getCatchCopy(t.id, d.id);
-            const text = `私の心炎九尾タイプは【${t.name} × ${d.name}】\n「${copy}」でした！\n#心炎九尾 #深層心理分析`;
+            const text = `私の心炎九尾タイプは【${t.name} × ${d.name}】\n「${copy}」でした！\n\n表の顔（9属性）× 内なる欲求（9色彩）で全81タイプを徹底分析。\nあなたの本音の炎はどれ？👇\n\n#心炎九尾 #深層心理診断 #性格診断`;
             const url = getShareUrl();
             const intentUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
             window.open(intentUrl, '_blank', 'noopener,noreferrer');
@@ -1890,6 +1906,36 @@
             return `${prefixes[tid]}${suffixes[did]}`;
         }
 
+        const TRAIT_CRESTS = {
+            // 1. 奔流（流水紋風）
+            A: `<path d="M16,32 Q40,16 64,32 T86,28 M14,52 Q40,36 64,52 T86,48 M20,72 Q44,58 68,72 L84,64" /><path d="M75,21 L88,28 L78,38" />`,
+            // 2. 円環（輪違い紋風）
+            B: `<circle cx="38" cy="50" r="22" /><circle cx="62" cy="50" r="22" /><circle cx="50" cy="50" r="8" />`,
+            // 3. 慈愛（双葉＋雫）
+            C: `<path d="M50,22 C42,36 40,46 50,54 C60,46 58,36 50,22 Z" /><path d="M20,38 C20,66 36,78 50,82 C64,78 80,66 80,38" /><path d="M26,48 Q38,56 46,72 M74,48 Q62,56 54,72" />`,
+            // 4. 叡智（星紋・菱紋風）
+            D: `<path d="M50,12 L86,50 L50,88 L14,50 Z" /><path d="M50,26 L58,42 L74,50 L58,58 L50,74 L42,58 L26,50 L42,42 Z" /><circle cx="50" cy="50" r="4" fill="currentColor" stroke="none" />`,
+            // 5. 幻影（三日月と揺らめく霧）
+            E: `<path d="M58,16 A28,28 0 1,0 76,64 A20,20 0 1,1 58,16 Z" /><path d="M18,68 Q36,58 54,68 T86,64 M26,80 Q44,72 64,80" />`,
+            // 6. 深淵（渦紋風）
+            F: `<circle cx="50" cy="50" r="34" stroke-dasharray="155 26" /><circle cx="50" cy="50" r="21" stroke-dasharray="95 20" /><circle cx="50" cy="50" r="9" /><circle cx="50" cy="50" r="3" fill="currentColor" stroke="none" />`,
+            // 7. 覇道（3つの炎・王冠／日輪紋風）
+            G: `<path d="M20,76 L80,76" /><path d="M22,68 L28,34 L42,52 L50,18 L58,52 L72,34 L78,68 Z" /><path d="M32,24 A22,22 0 0,1 68,24" />`,
+            // 8. 堅牢（亀甲紋風）
+            H: `<path d="M50,14 L82,32 L82,68 L50,86 L18,68 L18,32 Z" /><path d="M50,28 L70,40 L70,60 L50,72 L30,60 L30,40 Z M50,14 L50,28 M50,72 L50,86" />`,
+            // 9. 自由（風紋・鳥の翼風）
+            I: `<path d="M50,62 C36,50 22,30 14,20 C24,42 32,58 46,66 M50,62 C64,50 78,30 86,20 C76,42 68,58 54,66 M50,30 L50,78 M36,76 Q50,68 64,76" />`
+        };
+
+        function drawCrestIcon(tid, size = 24, colorHex = null, extraClass = '') {
+            const inner = TRAIT_CRESTS[tid];
+            if (!inner) return '';
+            const isDark = colorHex === '#020617' || colorHex === '#1e293b';
+            const colorStyle = colorHex ? `color:${colorHex};` : '';
+            const glowStyle = isDark ? 'filter: drop-shadow(0 0 2px rgba(255,255,255,0.7));' : '';
+            return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" class="inline-block flex-shrink-0 ${extraClass}" style="${colorStyle}${glowStyle}" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+        }
+
         function drawFox(tid, colorHex, size = 300) {
             let tails = "";
             const isMultiColor = !tid && !colorHex; 
@@ -1902,14 +1948,13 @@
                     <path d="M50,85 C65,65 75,40 50,10 C25,40 35,65 50,85" fill="${color}" fill-opacity="${opacity}" stroke="${color}" stroke-width="0.1"/>
                 </g>`;
             }
-            const trait = traits.find(t => t.id === tid) || { glyph: "" };
+            const crestInner = TRAIT_CRESTS[tid] || "";
+            const crestColor = colorHex || '#94a3b8';
             return `<svg viewBox="0 0 100 100" width="${size}" height="${size}">
                 <path d="M50,85 Q40,80 38,65 Q38,45 50,40 Q62,45 62,65 Q60,80 50,85" fill="white" stroke="#e2e8f0" stroke-width="0.3" />
                 <path d="M42,45 L41,32 L47,43 M58,45 L59,32 L53,43" fill="none" stroke="#94a3b8" stroke-width="0.8"/>
                 ${tails}
-                <g transform="translate(42, 55) scale(0.16)" stroke="${colorHex || '#94a3b8'}" stroke-width="6" fill="none" style="stroke-linecap:round;stroke-linejoin:round;">
-                    <path d="${trait.glyph}" />
-                </g>
+                ${crestInner ? `<g transform="translate(41, 54) scale(0.18)" style="color:${crestColor};stroke-linecap:round;stroke-linejoin:round;" stroke="currentColor" stroke-width="7" fill="none">${crestInner}</g>` : ''}
             </svg>`;
         }
 
@@ -1926,7 +1971,7 @@
                         <div class="flex flex-col items-center md:items-start">
                             ${drawFox(t.id, null, 120)}
                             <div class="mt-4 text-center md:text-left">
-                                <h3 class="text-2xl font-serif text-slate-800">${t.name}</h3>
+                                <h3 class="text-2xl font-serif text-slate-800 inline-flex items-center gap-2 justify-center md:justify-start">${drawCrestIcon(t.id, 22, '#9a3412')}<span>${t.name}</span></h3>
                                 <p class="text-sm text-slate-500 font-bold mb-1">（${t.desc}）</p>
                                 <span class="text-[10px] text-orange-600 font-bold tracking-[0.2em] uppercase bg-orange-50 px-2 py-1 rounded-md border border-orange-100">${t.theme}</span>
                             </div>
