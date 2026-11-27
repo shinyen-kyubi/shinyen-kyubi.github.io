@@ -343,6 +343,54 @@
             text-align: justify;
         }
 
+        .profile-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.35rem 0.75rem;
+            border-radius: 9999px;
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            color: #9a3412;
+            font-size: 0.75rem;
+            line-height: 1.3;
+        }
+
+        .profile-badge-label {
+            color: #c2410c;
+            font-weight: bold;
+            font-size: 0.68rem;
+        }
+
+        .profile-accordion > summary {
+            list-style: none;
+            cursor: pointer;
+            user-select: none;
+        }
+        .profile-accordion > summary::-webkit-details-marker {
+            display: none;
+        }
+        .profile-accordion[open] .profile-chevron {
+            transform: rotate(180deg);
+        }
+
+        .profile-select {
+            width: 100%;
+            min-height: 44px;
+            padding: 0.55rem 0.75rem;
+            border-radius: 0.75rem;
+            border: 1.5px solid #e2e8f0;
+            background-color: #ffffff;
+            color: #334155;
+            font-size: 0.82rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .profile-select:focus {
+            outline: none;
+            border-color: #fb923c;
+            box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.15);
+        }
+
         @media (max-width: 768px) {
             .analysis-frame { padding: 1.5rem; }
             .analysis-item { flex-direction: column; gap: 0.5rem; padding: 1.5rem 0; }
@@ -483,6 +531,9 @@
                             </div>
                         </div>
 
+                        <!-- 付加情報バッジ表示（入力済み項目のみ） -->
+                        <div id="profile-badges-wrap" class="hidden mt-6 flex flex-wrap items-center justify-center gap-2"></div>
+
                         <!-- URLシェア機能 -->
                         <div id="share-actions" class="mt-8 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-center gap-3">
                             <button id="copy-url-btn" type="button" onclick="copyShareUrl()" class="share-btn bg-orange-50 text-orange-900 border border-orange-200 hover:bg-orange-100">
@@ -493,6 +544,43 @@
                                 <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
                                 <span>Xでシェア</span>
                             </button>
+                            <div id="share-profile-opt-wrap" class="w-full flex justify-center mt-1">
+                                <label class="inline-flex items-center gap-2 text-xs text-slate-500 cursor-pointer select-none py-1.5 px-3 rounded-full hover:bg-slate-50 transition-colors">
+                                    <input id="share-include-profile" type="checkbox" class="w-4 h-4 accent-orange-800 rounded cursor-pointer">
+                                    <span>付加情報をシェアURLに含める</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 付加情報（プロフィール・特性データ）入力アコーディオン -->
+                        <div id="profile-accordion-section" class="mt-6 text-left">
+                            <details id="profile-details" class="profile-accordion bg-[#fffaf5] border border-orange-200/80 rounded-2xl overflow-hidden">
+                                <summary class="flex items-center justify-between px-5 py-4 hover:bg-orange-50/60 transition-colors">
+                                    <div class="flex items-center gap-2.5 flex-wrap">
+                                        <span class="text-sm font-bold text-orange-900">付加情報を入力・編集する（任意）</span>
+                                        <span id="profile-count-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white border border-orange-200 text-orange-700">0 / 9 入力済み</span>
+                                    </div>
+                                    <svg class="profile-chevron w-4 h-4 text-orange-700 transition-transform duration-200 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                                </summary>
+                                <div class="px-5 pb-5 pt-2 border-t border-orange-100 space-y-5">
+                                    <div>
+                                        <h4 class="text-xs font-bold text-slate-700 mb-3 tracking-wider">基本プロフィール</h4>
+                                        <div id="profile-basic-fields" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+                                    </div>
+                                    <div class="pt-4 border-t border-orange-100">
+                                        <div class="mb-3">
+                                            <h4 class="text-xs font-bold text-slate-700 tracking-wider">特性・メンタル傾向（自己申告・任意）</h4>
+                                            <p class="text-[11px] text-slate-500 mt-1">※ 医学的な診断ではなく、ご自身の自己認識・傾向のメモとして任意でご利用ください。</p>
+                                        </div>
+                                        <div id="profile-mental-fields" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+                                    </div>
+                                    <div class="flex justify-end pt-2">
+                                        <button type="button" onclick="clearProfile()" class="text-xs text-slate-400 hover:text-orange-900 underline py-1 px-2 transition-colors">
+                                            入力内容をすべてクリア
+                                        </button>
+                                    </div>
+                                </div>
+                            </details>
                         </div>
                     </div>
 
@@ -658,7 +746,7 @@
                     "お互いを高め合える戦友のような関係を望みます。結婚しても自分の夢や目標を追い続けたいという思いが強く、家庭だけに縛られることを嫌います。家事や育児もプロジェクトのように捉え、効率よく協力し合えるアクティブな家庭を築こうとするでしょう。",
                     "裁量が大きく、自らの力で道を切り拓ける環境で最も輝きます。指示待ちや単調なルーティンワークは不向きで、新規事業の立ち上げや営業、起業など、実力主義でスピーディな決断が求められる職場で高い成果を出します。困難な課題ほど闘志を燃やします。"
                 ],
-                compatibility: { male: { work: 'H: 堅牢', love: 'I: 自由', marriage: 'C: 慈愛' }, female: { work: 'G: 覇道', love: 'C: 慈愛', marriage: 'B: 円環' } }
+                compatibility: { male: { work: '堅牢', love: '自由', marriage: '慈愛' }, female: { work: '覇道', love: '慈愛', marriage: '円環' } }
             },
             { 
                 id: 'B', name: '円環', desc: '調和をもたらす調整役', theme: '平和・協調・安定', glyph: 'M50,15 A35,35 0 1,1 49.9,15 Z M50,30 A20,20 0 1,1 49.9,30 Z', 
@@ -677,7 +765,7 @@
                     "平和で安定した家庭を築くことを第一に考えます。波乱万丈な生活は好まず、平凡であっても笑顔が絶えない温かい居場所を理想とします。家族間の衝突を避けるための調整役として機能し、親戚付き合いなども円滑にこなす良きパートナーとなるでしょう。",
                     "チームワークを重んじ、組織の潤滑油として不可欠な存在になります。誰かを蹴落として出世するような競争環境は苦手ですが、人事、総務、カスタマーサポート、あるいはチームの進行管理など、人と人を繋ぎ、環境を整える仕事で卓越した能力を発揮します。"
                 ],
-                compatibility: { male: { work: 'A: 奔流', love: 'E: 幻影', marriage: 'H: 堅牢' }, female: { work: 'D: 叡智', love: 'F: 深淵', marriage: 'H: 堅牢' } }
+                compatibility: { male: { work: '奔流', love: '幻影', marriage: '堅牢' }, female: { work: '叡智', love: '深淵', marriage: '堅牢' } }
             },
             { 
                 id: 'C', name: '慈愛', desc: '共感と思いやりの人', theme: '優しさ・支援・包容', glyph: 'M50,30 C30,30 20,50 50,80 C80,50 70,30 50,30', 
@@ -696,7 +784,7 @@
                     "家族の絆を何よりも大切にし、温かく思いやりに満ちた家庭を築くことを理想とします。パートナーや子供の幸せが自分の幸せであり、献身的に家族を支え続けます。家の中が安心できる「心のオアシス」となるよう、細やかな気配りと深い愛情で満たそうとするでしょう。",
                     "直接的に人をケアし、支えることができる仕事において天性の才能を発揮します。医療、福祉、教育、カウンセラーなど、誰かの役に立っているという実感が得られる職場でモチベーションが最大化します。逆に、利益のみを追求するドライな職場環境では心が消耗してしまいます。"
                 ],
-                compatibility: { male: { work: 'G: 覇道', love: 'B: 円環', marriage: 'D: 叡智' }, female: { work: 'H: 堅牢', love: 'A: 奔流', marriage: 'G: 覇道' } }
+                compatibility: { male: { work: '覇道', love: '円環', marriage: '叡智' }, female: { work: '堅牢', love: '奔流', marriage: '覇道' } }
             },
             { 
                 id: 'D', name: '叡智', desc: '冷静な分析家', theme: '分析・論理・客観', glyph: 'M25,25 L75,25 L75,75 L25,75 Z M25,50 L75,50', 
@@ -715,7 +803,7 @@
                     "結婚生活においても、感情論ではなく合理的なルールや話し合いを重んじます。お互いが自立したパートナーとして、家事の分担や家計の管理などを効率的にシステム化しようとするでしょう。ベタベタとした関係よりも、知的な信頼関係で結ばれた大人な家庭を築きます。",
                     "論理的思考力と分析力を最大限に活かせる環境で実力を発揮します。研究職、データサイエンティスト、エンジニア、金融アナリストなど、複雑な問題を解き明かす専門職に高い適性があります。また、組織の戦略立案を行う参謀役としても重宝されるでしょう。"
                 ],
-                compatibility: { male: { work: 'I: 自由', love: 'C: 慈愛', marriage: 'B: 円環' }, female: { work: 'H: 堅牢', love: 'E: 幻影', marriage: 'F: 深淵' } }
+                compatibility: { male: { work: '自由', love: '慈愛', marriage: '円環' }, female: { work: '堅牢', love: '幻影', marriage: '深淵' } }
             },
             { 
                 id: 'E', name: '幻影', desc: '独自の世界を持つ表現者', theme: '感性・独創・美学', glyph: 'M20,20 L80,80 M80,20 L20,80 M50,10 L50,90', 
@@ -734,7 +822,7 @@
                     "世間一般の形式的な結婚観や、「こうあるべき」という夫婦像に縛られることを嫌います。お互いのインスピレーションを刺激し合い、自由な精神を保ちながらも深く愛し合う、独自のスタイルのパートナーシップを築こうとします。生活感のない、芸術的で美しい空間を好みます。",
                     "個人の感性と独創性がそのまま価値になる環境で圧倒的な存在感を放ちます。デザイナー、アーティスト、コピーライター、企画職など、クリエイティビティが求められる分野に最適です。逆に、厳格なマニュアルで縛られたり、個性が埋没したりする職場では、才能が枯渇してしまいます。"
                 ],
-                compatibility: { male: { work: 'F: 深淵', love: 'I: 自由', marriage: 'B: 円環' }, female: { work: 'I: 自由', love: 'D: 叡智', marriage: 'C: 慈愛' } }
+                compatibility: { male: { work: '深淵', love: '自由', marriage: '円環' }, female: { work: '自由', love: '叡智', marriage: '慈愛' } }
             },
             { 
                 id: 'F', name: '深淵', desc: '道を極める探求者', theme: '集中・探求・専門', glyph: 'M30,20 L70,20 L50,90 Z M40,40 L60,40', 
@@ -753,7 +841,7 @@
                     "派手な生活よりも、静かで落ち着いた二人だけの世界を大切にします。社会の荒波から守られた、堅牢な城のような家庭を築くことを理想としています。揺るぎない絆を重んじ、年月を重ねるごとに熟成していくような、奥深い夫婦関係を時間をかけて育て上げていきます。",
                     "一つの技術や専門性を徹底的に磨き上げることができる、職人気質な仕事に向いています。研究者、伝統工芸、専門技術職、プログラマーなど、妥協を許さず完璧なものを作り上げる環境で大成します。広く浅く対応しなければならないジェネラリスト的なポジションはストレスになりがちです。"
                 ],
-                compatibility: { male: { work: 'E: 幻影', love: 'B: 円環', marriage: 'D: 叡智' }, female: { work: 'D: 叡智', love: 'I: 自由', marriage: 'A: 奔流' } }
+                compatibility: { male: { work: '幻影', love: '円環', marriage: '叡智' }, female: { work: '叡智', love: '自由', marriage: '奔流' } }
             },
             { 
                 id: 'G', name: '覇道', desc: '輝きを放つ開拓者', theme: '自信・向上・影響', glyph: 'M30,20 L70,20 M50,20 L50,80 M25,40 L75,40', 
@@ -772,7 +860,7 @@
                     "社会的にも認められる、立派で理想的な家庭を築き上げたいという強い願望を持っています。家族の長として力強く全体を牽引し、経済的にも精神的にも豊かな生活を目指します。パートナーには、自身の大きな夢や野心を理解し、共に戦ってくれる、あるいは背中を力強く押してくれる存在であることを求めます。",
                     "強力なリーダーシップを発揮し、組織を牽引して大きな目標を達成するポジションでこそ真価を発揮します。経営者、プロジェクトリーダー、政治家、あるいは独立起業など、自分の影響力を大きく広げられる仕事に最適です。誰かの下で細かな指示に従うだけの環境では、能力を持て余してしまいます。"
                 ],
-                compatibility: { male: { work: 'C: 慈愛', love: 'A: 奔流', marriage: 'H: 堅牢' }, female: { work: 'A: 奔流', love: 'E: 幻影', marriage: 'C: 慈愛' } }
+                compatibility: { male: { work: '慈愛', love: '奔流', marriage: '堅牢' }, female: { work: '奔流', love: '幻影', marriage: '慈愛' } }
             },
             { 
                 id: 'H', name: '堅牢', desc: '責任感の強い実務家', theme: '規律・誠実・堅実', glyph: 'M25,20 L75,20 L75,80 L25,80 Z M25,40 L75,40', 
@@ -791,7 +879,7 @@
                     "家族を守るという非常に強い責任感を持っており、経済的にも精神的にも盤石で安定した家庭基盤を作り上げることを使命とします。無計画な行動を嫌い、子供の教育や将来の貯蓄など、ライフプランをしっかりと設計して着実に実行していく、最も信頼でき頼りになる生涯の伴侶となるでしょう。",
                     "ルールを遵守し、正確に業務を遂行する能力に極めて優れています。公務員、経理、法務、品質管理など、ミスが許されず、社会の根幹を支えるような実務的な仕事で組織の柱となります。突発的な変更が多すぎる環境や、ルールが曖昧な職場では、持ち前の安定感が発揮しづらくなります。"
                 ],
-                compatibility: { male: { work: 'B: 円環', love: 'F: 深淵', marriage: 'C: 慈愛' }, female: { work: 'D: 叡智', love: 'A: 奔流', marriage: 'G: 覇道' } }
+                compatibility: { male: { work: '円環', love: '深淵', marriage: '慈愛' }, female: { work: '叡智', love: '奔流', marriage: '覇道' } }
             },
             { 
                 id: 'I', name: '自由', desc: '好奇心あふれる冒険家', theme: '変化・柔軟・探求', glyph: 'M20,20 Q50,50 80,20 M20,80 Q50,50 80,80', 
@@ -810,7 +898,7 @@
                     "「結婚＝落ち着く」という伝統的な価値観にはあまり共感せず、いつまでも恋人同士のような、あるいは親友同士のような新鮮な関係を望みます。休日は一緒に新しい場所に旅行したり、共通の趣味に没頭したりと、アクティブで風通しの良い家庭を築きます。家事なども分担し、自由な時間を尊重し合います。",
                     "変化に富み、常に新しいアイデアを試すことができる柔軟な職場でこそ、その天才的なひらめきが活かされます。企画職、ジャーナリスト、旅行関連、フリーランスなど、場所や時間に縛られない働き方が最も向いています。同じ作業を繰り返すだけのルーティンワークでは、すぐに飽きて才能が枯れてしまいます。"
                 ],
-                compatibility: { male: { work: 'D: 叡智', love: 'E: 幻影', marriage: 'A: 奔流' }, female: { work: 'E: 幻影', love: 'F: 深淵', marriage: 'B: 円環' } }
+                compatibility: { male: { work: '叡智', love: '幻影', marriage: '奔流' }, female: { work: '幻影', love: '深淵', marriage: '円環' } }
             }
         ];
 
@@ -945,6 +1033,51 @@
         const KANJI_PHASES = ['第一', '第二', '第三', '第四', '第五', '第六', '第七', '第八', '第九'];
         const MAX_SCORE_PER_AXIS = 27;
 
+        const PROFILE_FIELDS = [
+            {
+                key: 'gender', shortKey: 'g', label: '性別', group: 'basic', emptyLabel: '回答しない',
+                options: ['男性', '女性', 'その他']
+            },
+            {
+                key: 'blood', shortKey: 'bl', label: '血液型', group: 'basic', emptyLabel: '不明・回答しない',
+                options: ['A型', 'B型', 'O型', 'AB型']
+            },
+            {
+                key: 'zodiac', shortKey: 'z', label: '星座', group: 'basic', emptyLabel: '回答しない',
+                options: ['牡羊座', '牡牛座', '双子座', '蟹座', '獅子座', '乙女座', '天秤座', '蠍座', '射手座', '山羊座', '水瓶座', '魚座']
+            },
+            {
+                key: 'family', shortKey: 'fam', label: '家族構成', group: 'basic', emptyLabel: '回答しない',
+                options: ['一人っ子', '長男・長女', '真ん中っ子', '末っ子', '双子・多胎', 'その他']
+            },
+            {
+                key: 'education', shortKey: 'edu', label: '最終学歴', group: 'basic', emptyLabel: '回答しない',
+                options: ['中学卒', '高校卒', '専門学校卒', '短大・高専卒', '大学卒', '大学院卒', '在学中', 'その他']
+            },
+            {
+                key: 'job', shortKey: 'job', label: '職業', group: 'basic', emptyLabel: '回答しない',
+                options: ['会社員（事務・企画）', '会社員（技術・専門）', '会社員（営業・接客）', '製造・現場職', '公務員', '自営業・フリーランス', '経営者・役員', '学生', '主婦・主夫', '無職・休職中', 'その他']
+            },
+            {
+                key: 'adhd', shortKey: 'adhd', label: 'ADHD傾向', group: 'mental', emptyLabel: 'わからない・回答しない',
+                options: ['診断済み', '強い傾向を感じる', 'やや傾向を感じる', 'あまり感じない']
+            },
+            {
+                key: 'asd', shortKey: 'asd', label: 'ASD傾向', group: 'mental', emptyLabel: 'わからない・回答しない',
+                options: ['診断済み', '強い傾向を感じる', 'やや傾向を感じる', 'あまり感じない']
+            },
+            {
+                key: 'depression', shortKey: 'dep', label: 'うつ病・気分の落ち込み度合い', group: 'mental', emptyLabel: '回答しない',
+                options: ['通院・診断中', 'かなり強い（日常生活に支障）', 'やや強い（疲れやすい・落ち込みやすい）', '軽度（たまにある）', '特にない']
+            }
+        ];
+
+        function createEmptyProfile() {
+            const p = {};
+            PROFILE_FIELDS.forEach(f => { p[f.key] = ''; });
+            return p;
+        }
+
         const AppState = {
             mode: 'quiz', // 'quiz' | 'catalog' | 'shared'
             quizQueue: [],
@@ -958,7 +1091,8 @@
             resultDid: null,
             activeRadarTab: 'attr', // 'attr' | 'desire'
             cutinTimer: null,
-            isCutinActive: false
+            isCutinActive: false,
+            profile: createEmptyProfile()
         };
 
         function showSection(id) {
@@ -986,6 +1120,9 @@
             AppState.currentIndex = 0;
             AppState.answers = [];
             AppState.activeRadarTab = 'attr';
+            AppState.profile = createEmptyProfile();
+            const includeProfileChk = document.getElementById('share-include-profile');
+            if (includeProfileChk) includeProfileChk.checked = false;
             showSection('quiz-screen');
             renderQuestion();
         }
@@ -1481,6 +1618,8 @@
             const nonQuizCta = document.getElementById('non-quiz-cta');
             if (nonQuizCta) nonQuizCta.classList.toggle('hidden', isQuizMode);
 
+            renderProfileUI();
+
             if (isQuizMode) {
                 renderRadarSection();
                 renderCoreQuestion(tid, did);
@@ -1489,6 +1628,89 @@
             }
 
             showSection('result-screen');
+        }
+
+        function renderProfileSelectGroup(containerId, groupName) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            const fields = PROFILE_FIELDS.filter(f => f.group === groupName);
+            container.innerHTML = fields.map(f => {
+                const currentVal = AppState.profile[f.key] || '';
+                const optionsHtml = [`<option value="">${f.emptyLabel}</option>`].concat(
+                    f.options.map(opt => `<option value="${opt}" ${currentVal === opt ? 'selected' : ''}>${opt}</option>`)
+                ).join('');
+                return `
+                    <div>
+                        <label for="profile-field-${f.key}" class="block text-[11px] font-bold text-slate-600 mb-1">${f.label}</label>
+                        <select id="profile-field-${f.key}" class="profile-select" onchange="onProfileChange('${f.key}', this.value)">
+                            ${optionsHtml}
+                        </select>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderProfileBadges() {
+            const wrap = document.getElementById('profile-badges-wrap');
+            if (!wrap) return;
+            if (AppState.mode === 'catalog') {
+                wrap.classList.add('hidden');
+                wrap.innerHTML = '';
+                return;
+            }
+            const filled = PROFILE_FIELDS.filter(f => Boolean(AppState.profile[f.key]));
+            if (filled.length === 0) {
+                wrap.classList.add('hidden');
+                wrap.innerHTML = '';
+                return;
+            }
+            wrap.classList.remove('hidden');
+            wrap.innerHTML = filled.map(f => `
+                <span class="profile-badge">
+                    <span class="profile-badge-label">${f.label}</span>
+                    <span class="font-bold">${AppState.profile[f.key]}</span>
+                </span>
+            `).join('');
+        }
+
+        function renderProfileUI() {
+            const accordionSection = document.getElementById('profile-accordion-section');
+            const shareOptWrap = document.getElementById('share-profile-opt-wrap');
+            const isQuizMode = AppState.mode === 'quiz';
+
+            if (accordionSection) {
+                accordionSection.classList.toggle('hidden', !isQuizMode);
+            }
+            if (shareOptWrap) {
+                shareOptWrap.classList.toggle('hidden', AppState.mode === 'catalog');
+            }
+
+            if (isQuizMode) {
+                renderProfileSelectGroup('profile-basic-fields', 'basic');
+                renderProfileSelectGroup('profile-mental-fields', 'mental');
+                const filledCount = PROFILE_FIELDS.filter(f => Boolean(AppState.profile[f.key])).length;
+                const countBadge = document.getElementById('profile-count-badge');
+                if (countBadge) {
+                    countBadge.textContent = `${filledCount} / ${PROFILE_FIELDS.length} 入力済み`;
+                }
+            }
+
+            renderProfileBadges();
+        }
+
+        function onProfileChange(key, value) {
+            AppState.profile[key] = value;
+            const filledCount = PROFILE_FIELDS.filter(f => Boolean(AppState.profile[f.key])).length;
+            const countBadge = document.getElementById('profile-count-badge');
+            if (countBadge) {
+                countBadge.textContent = `${filledCount} / ${PROFILE_FIELDS.length} 入力済み`;
+            }
+            renderProfileBadges();
+        }
+
+        function clearProfile() {
+            AppState.profile = createEmptyProfile();
+            renderProfileUI();
         }
 
         function renderHistoryUI() {
@@ -1560,7 +1782,22 @@
 
         function getShareUrl() {
             const base = window.location.href.split('?')[0].split('#')[0];
-            return `${base}?t=${AppState.resultTid}&d=${AppState.resultDid}`;
+            const params = new URLSearchParams();
+            params.set('t', AppState.resultTid);
+            params.set('d', AppState.resultDid);
+            const includeProfile = document.getElementById('share-include-profile');
+            if (includeProfile && includeProfile.checked) {
+                PROFILE_FIELDS.forEach(f => {
+                    const val = AppState.profile[f.key];
+                    if (val) {
+                        const idx = f.options.indexOf(val);
+                        if (idx >= 0) {
+                            params.set(f.shortKey, String(idx + 1));
+                        }
+                    }
+                });
+            }
+            return `${base}?${params.toString()}`;
         }
 
         function copyShareUrl() {
@@ -1702,6 +1939,13 @@
             const isValidD = desires.some(x => x.id === rawD);
 
             if (isValidT && isValidD) {
+                AppState.profile = createEmptyProfile();
+                PROFILE_FIELDS.forEach(f => {
+                    const rawIdx = parseInt(params.get(f.shortKey) || '', 10);
+                    if (!Number.isNaN(rawIdx) && rawIdx >= 1 && rawIdx <= f.options.length) {
+                        AppState.profile[f.key] = f.options[rawIdx - 1];
+                    }
+                });
                 AppState.mode = 'shared';
                 renderResult(rawT, rawD);
             }
