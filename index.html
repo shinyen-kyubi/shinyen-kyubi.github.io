@@ -574,6 +574,18 @@
                             <!-- JS injected categories here -->
                         </div>
 
+                        <!-- AdSense 広告枠（結果画面・中段） -->
+                        <div id="ad-result-mid" class="my-10 text-center">
+                            <p class="text-[9px] tracking-[0.25em] text-slate-300 uppercase mb-2">Sponsored</p>
+                            <!-- TODO: AdSense管理画面で発行した広告ユニットID（data-ad-slot）を設定してください -->
+                            <ins class="adsbygoogle"
+                                 style="display:block"
+                                 data-ad-client="ca-pub-6667585734205907"
+                                 data-ad-slot="0000000001"
+                                 data-ad-format="auto"
+                                 data-full-width-responsive="true"></ins>
+                        </div>
+
                         <!-- このタイプに多い傾向・プロフィール -->
                         <div id="type-tendency-section" class="mt-14 pt-12 border-t border-orange-200">
                             <div class="text-center mb-8">
@@ -643,6 +655,28 @@
                                     </div>
                                 </div>
                             </div>
+                        </div>
+
+                        <!-- このタイプをさらに深める（おすすめガイド・note / 書籍導線） -->
+                        <div id="monetize-guide-section" class="mt-14 pt-12 border-t border-orange-200">
+                            <div class="text-center mb-8">
+                                <span class="inline-block text-[10px] tracking-[0.25em] font-bold text-orange-600 uppercase bg-orange-50 px-3 py-1 rounded-full border border-orange-100 mb-2">Deepen Your Soul</span>
+                                <h3 class="text-2xl font-serif text-orange-900 mb-2">このタイプをさらに深める</h3>
+                                <p class="text-xs text-slate-500">あなたの特性と内なる欲求に寄り添う、深掘り記事・おすすめ書籍のご案内です。</p>
+                            </div>
+                            <div id="monetize-cards-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+                        </div>
+
+                        <!-- AdSense 広告枠（結果画面・下部） -->
+                        <div id="ad-result-bottom" class="mt-12 text-center">
+                            <p class="text-[9px] tracking-[0.25em] text-slate-300 uppercase mb-2">Sponsored</p>
+                            <!-- TODO: AdSense管理画面で発行した広告ユニットID（data-ad-slot）を設定してください -->
+                            <ins class="adsbygoogle"
+                                 style="display:block"
+                                 data-ad-client="ca-pub-6667585734205907"
+                                 data-ad-slot="0000000002"
+                                 data-ad-format="auto"
+                                 data-full-width-responsive="true"></ins>
                         </div>
                     </div>
 
@@ -1570,6 +1604,7 @@
             if (nonQuizCta) nonQuizCta.classList.toggle('hidden', isQuizMode);
 
             renderTypeTendencies(tid, did);
+            renderMonetizeSection(tid, did);
 
             if (isQuizMode) {
                 renderRadarSection();
@@ -1579,6 +1614,89 @@
             }
 
             showSection('result-screen');
+            initResultAds();
+        }
+
+        // マネタイズ導線設定（公開後、ご自身のnote URL・Amazonアソシエイトタグ等に差し替えてご利用ください）
+        const MONETIZE_CONFIG = {
+            noteBaseUrl: 'https://note.com/search?q=' + encodeURIComponent('心炎九尾'),
+            amazonTag: '', // 例: 'yourtag-22'（設定すると自動でリンクに付与されます）
+            goodsUrl: 'https://suzuri.jp/' // グッズ・デジタル素材展開時に差し替え
+        };
+
+        const TRAIT_RECOMMENDATIONS = {
+            A: { bookQuery: 'ゼロ秒思考 決断力 行動力', bookTheme: '迷いを断ち切り、直感を行動に変える思考法', bookCopy: '決断のスピードと突破力をさらに研ぎ澄ます実践書が相性抜群です。' },
+            B: { bookQuery: '傾聴 アサーティブ コミュニケーション', bookTheme: '自分も相手も大切にする調整力と境界線', bookCopy: '周囲に合わせすぎて疲れないための、しなやかな対人術を学べる一冊。' },
+            C: { bookQuery: 'HSP 繊細さん 共感力 セルフケア', bookTheme: '優しさを守りながら心をすり減らさない技術', bookCopy: '人の痛みに寄り添える才能を、自分の幸せにもつなげるための心の手引書。' },
+            D: { bookQuery: 'イシューからはじめよ ロジカルシンキング', bookTheme: '本質を見抜き、最小の労力で解を導く思考術', bookCopy: '知的好奇心を刺激し、分析力を現実の成果へ直結させる名著と好相性です。' },
+            E: { bookQuery: '世界の美意識 クリエイティブ 表現力', bookTheme: '独自の感性を言語化し、作品として届けるヒント', bookCopy: '頭の中の世界観を形にし、誰かの心を動かす表現者のための必読書。' },
+            F: { bookQuery: '没頭 職人 専門性 極める', bookTheme: '一つの道を深く掘り下げ、唯一無二の武器にする', bookCopy: '静かな集中力を最大の価値に変え、長く愛される専門性を築くための本。' },
+            G: { bookQuery: 'リーダーシップ 自己効力感 成功哲学', bookTheme: '人を惹きつけ、大きな目標を実現に導く力', bookCopy: 'カリスマ性と実行力をさらに高め、次のステージへ飛躍するための一冊。' },
+            H: { bookQuery: 'ジェームズ・クリアー 複利で伸びる1つの習慣', bookTheme: '誠実な積み上げを圧倒的な成果に変える仕組み', bookCopy: '責任感の強さを武器に、無理なく継続して信頼を勝ち取る習慣化の技術。' },
+            I: { bookQuery: 'LIFE SHIFT 自由な働き方 好奇心', bookTheme: '枠にとらわれず、変化を楽しみながら生きる', bookCopy: '多才な好奇心を掛け合わせ、自分だけの自由なキャリアを描くヒント集。' }
+        };
+
+        const DESIRE_RECOMMENDATIONS = {
+            A: { badge: '情熱・キャリア', title: '熱量を活かせる環境・挑戦のヒント', desc: '夢中になれるテーマを見つけ、キャリアや副業で情熱を形にするためのステップ。', query: '天職 見つけ方 情熱 副業' },
+            B: { badge: '休息・マインドフルネス', title: '心の聖域を守るリラックス習慣', desc: '外部の刺激から離れ、深い休息と穏やかな日常を取り戻すためのセルフケア。', query: '自律神経 整える マインドフルネス 睡眠' },
+            C: { badge: '絆・パートナーシップ', title: '大切な人との関係を長く育むコツ', desc: '恋愛や家族、信頼できる仲間との絆をさらに深めるコミュニケーションの知恵。', query: 'パートナーシップ 心理学 信頼関係' },
+            D: { badge: '優しさ・自己肯定', title: '思いやりを力に変える心の整え方', desc: '周囲への優しさと自分への労りを両立し、心地よく生きるためのマインドセット。', query: '自己肯定感 優しい人 心理学' },
+            E: { badge: '独立・ひとり時間', title: '誰にも邪魔されない自分の城を作る', desc: '一人の時間を最大限に充実させ、精神的・経済的な自立を高めるヒント。', query: '一人時間 孤独力 フリーランス 自立' },
+            F: { badge: '調和・ライフスタイル', title: '心と体のバランスを整える暮らし', desc: '自然体で健やかに過ごすための生活リズムや、日常に癒やしを取り入れる工夫。', query: '丁寧な暮らし 心身の調和 ストレスケア' },
+            G: { badge: '達成・スキルアップ', title: '実力を証明し、評価を掴む戦略', desc: '目標達成のスピードを上げ、正当な評価や収入アップにつなげる実践ノウハウ。', query: '目標達成 生産性 資産形成' },
+            H: { badge: '革新・アイデア', title: '停滞を打破する新しい刺激と学び', desc: '常識を覆す発想力を鍛え、新しいトレンドやテクノロジーを味方につける方法。', query: 'アイデア発想法 イノベーション 最新教養' },
+            I: { badge: '自由・冒険', title: '場所や枠に縛られない生き方', desc: '可能性を制限せず、旅やリモートワークなど自由度の高いライフスタイルを探る。', query: 'ノマド 自由な働き方 旅 ライフスタイル' }
+        };
+
+        function buildAmazonSearchUrl(query) {
+            const base = `https://www.amazon.co.jp/s?k=${encodeURIComponent(query)}`;
+            return MONETIZE_CONFIG.amazonTag ? `${base}&tag=${encodeURIComponent(MONETIZE_CONFIG.amazonTag)}` : base;
+        }
+
+        function renderMonetizeSection(tid, did) {
+            const grid = document.getElementById('monetize-cards-grid');
+            if (!grid) return;
+
+            const t = traits.find(x => x.id === tid);
+            const d = desires.find(x => x.id === did);
+            const tRec = TRAIT_RECOMMENDATIONS[tid];
+            const dRec = DESIRE_RECOMMENDATIONS[did];
+            if (!t || !d || !tRec || !dRec) return;
+
+            const bookUrl = buildAmazonSearchUrl(tRec.bookQuery);
+            const desireBookUrl = buildAmazonSearchUrl(dRec.query);
+
+            grid.innerHTML = `
+                <a href="${MONETIZE_CONFIG.noteBaseUrl}" target="_blank" rel="noopener noreferrer" class="group block bg-gradient-to-br from-orange-50 to-amber-50/40 border border-orange-200 rounded-2xl p-5 hover:shadow-md hover:border-orange-400 transition-all">
+                    <span class="inline-block text-[10px] font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-orange-900 text-white mb-3">note 深掘り解説</span>
+                    <h4 class="text-sm font-bold text-slate-800 mb-2 group-hover:text-orange-900 transition-colors">【${t.name} × ${d.name}】完全攻略ガイド</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed font-serif mb-3">仕事・恋愛・燃え尽き回避のポイントをさらに詳しく紐解く特集記事をチェック。</p>
+                    <span class="text-[11px] font-bold text-orange-800 inline-flex items-center gap-1">詳しく見る →</span>
+                </a>
+                <a href="${bookUrl}" target="_blank" rel="noopener noreferrer" class="group block bg-white border border-slate-200 rounded-2xl p-5 hover:shadow-md hover:border-orange-300 transition-all">
+                    <span class="inline-block text-[10px] font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 mb-3">${t.name}におすすめの本</span>
+                    <h4 class="text-sm font-bold text-slate-800 mb-2 group-hover:text-orange-900 transition-colors">${tRec.bookTheme}</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed font-serif mb-3">${tRec.bookCopy}</p>
+                    <span class="text-[11px] font-bold text-orange-800 inline-flex items-center gap-1">関連書籍を探す →</span>
+                </a>
+                <a href="${desireBookUrl}" target="_blank" rel="noopener noreferrer" class="group block bg-white border border-slate-200 rounded-2xl p-5 hover:shadow-md hover:border-orange-300 transition-all">
+                    <span class="inline-block text-[10px] font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-orange-50 text-orange-800 border border-orange-100 mb-3">${d.name}：${dRec.badge}</span>
+                    <h4 class="text-sm font-bold text-slate-800 mb-2 group-hover:text-orange-900 transition-colors">${dRec.title}</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed font-serif mb-3">${dRec.desc}</p>
+                    <span class="text-[11px] font-bold text-orange-800 inline-flex items-center gap-1">関連ガイドを見る →</span>
+                </a>
+            `;
+        }
+
+        function initResultAds() {
+            const slots = document.querySelectorAll('#result-screen ins.adsbygoogle');
+            slots.forEach(ins => {
+                if (ins.dataset.adInitialized === '1') return;
+                ins.dataset.adInitialized = '1';
+                try {
+                    (window.adsbygoogle = window.adsbygoogle || []).push({});
+                } catch (e) {}
+            });
         }
 
         const TRAIT_TENDENCIES = {
