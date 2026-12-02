@@ -1620,6 +1620,9 @@
         // マネタイズ導線設定（公開後、ご自身のnote URL・Amazonアソシエイトタグ等に差し替えてご利用ください）
         const MONETIZE_CONFIG = {
             noteBaseUrl: 'https://note.com/search?q=' + encodeURIComponent('心炎九尾'),
+            noteUrls: {
+                // 例: 'AA': 'https://note.com/your_id/n/xxxxxxxxxxxx'
+            },
             amazonTag: '', // 例: 'yourtag-22'（設定すると自動でリンクに付与されます）
             goodsUrl: 'https://suzuri.jp/' // グッズ・デジタル素材展開時に差し替え
         };
@@ -1665,9 +1668,10 @@
 
             const bookUrl = buildAmazonSearchUrl(tRec.bookQuery);
             const desireBookUrl = buildAmazonSearchUrl(dRec.query);
+            const noteUrl = (MONETIZE_CONFIG.noteUrls && MONETIZE_CONFIG.noteUrls[tid + did]) || MONETIZE_CONFIG.noteBaseUrl;
 
             grid.innerHTML = `
-                <a href="${MONETIZE_CONFIG.noteBaseUrl}" target="_blank" rel="noopener noreferrer" class="group block bg-gradient-to-br from-orange-50 to-amber-50/40 border border-orange-200 rounded-2xl p-5 hover:shadow-md hover:border-orange-400 transition-all">
+                <a href="${noteUrl}" target="_blank" rel="noopener noreferrer" class="group block bg-gradient-to-br from-orange-50 to-amber-50/40 border border-orange-200 rounded-2xl p-5 hover:shadow-md hover:border-orange-400 transition-all">
                     <span class="inline-block text-[10px] font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-orange-900 text-white mb-3">note 深掘り解説</span>
                     <h4 class="text-sm font-bold text-slate-800 mb-2 group-hover:text-orange-900 transition-colors">【${t.name} × ${d.name}】完全攻略ガイド</h4>
                     <p class="text-xs text-slate-600 leading-relaxed font-serif mb-3">仕事・恋愛・燃え尽き回避のポイントをさらに詳しく紐解く特集記事をチェック。</p>
